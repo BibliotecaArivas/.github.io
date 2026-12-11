@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0f172a">
+  <title>Checklist de Validaciones SMA</title>
+  <style>
+    :root {
+      --bg: #f3f6fb;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --text: #172033;
+      --muted: #64748b;
+      --line: #e2e8f0;
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --success: #059669;
+      --shadow: 0 14px 40px rgba(15, 23, 42, .07);
+      --radius: 18px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top left, #e8f0ff 0, transparent 34%), var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    .container { width: min(1120px, calc(100% - 32px)); margin: 36px auto 60px; }
+    .hero {
+      background: linear-gradient(120deg, #0f172a, #172554 70%, #1e40af);
+      color: white; padding: 30px; border-radius: 24px; box-shadow: var(--shadow);
+      position: relative; overflow: hidden;
+    }
+    .hero::after {
+      content: ""; position: absolute; width: 260px; height: 260px; right: -80px; top: -130px;
+      border: 1px solid rgba(255,255,255,.15); border-radius: 50%;
+      box-shadow: 0 0 0 28px rgba(255,255,255,.035), 0 0 0 58px rgba(255,255,255,.025);
+    }
+    .eyebrow { text-transform: uppercase; letter-spacing: .13em; font-size: .72rem; font-weight: 800; color: #bfdbfe; }
+    h1 { margin: 8px 0 8px; font-size: clamp(1.7rem, 4vw, 2.45rem); line-height: 1.15; }
+    .hero p { margin: 0; color: #dbeafe; max-width: 680px; }
+    .layout { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(320px, .85fr); gap: 22px; margin-top: 22px; align-items: start; }
+    .panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
+    .panel-head { padding: 21px 22px 15px; border-bottom: 1px solid var(--line); }
+    .panel-head h2 { margin: 0; font-size: 1.12rem; }
+    .panel-head p { margin: 5px 0 0; color: var(--muted); font-size: .9rem; }
+    .scenario-list { padding: 14px; display: grid; gap: 12px; }
+    .scenario { border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: white; }
+    .scenario-title {
+      width: 100%; border: 0; background: var(--surface-soft); padding: 15px 16px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      text-align: left; color: var(--text); cursor: pointer; font: inherit;
+    }
+    .scenario-title:hover { background: #eff6ff; }
+    .scenario-title strong { display: block; font-size: .97rem; }
+    .scenario-title small { display: block; color: var(--muted); margin-top: 2px; }
+    .scenario-count { flex: 0 0 auto; background: #eaf1ff; color: #1d4ed8; border-radius: 999px; padding: 4px 9px; font-size: .78rem; font-weight: 800; }
+    .scenario-body { padding: 5px 16px 13px; }
+    .check-row { display: flex; align-items: flex-start; gap: 11px; padding: 11px 2px; border-bottom: 1px solid #f1f5f9; cursor: pointer; }
+    .check-row:last-child { border-bottom: 0; }
+    .check-row input { width: 18px; height: 18px; margin: 2px 0 0; accent-color: var(--primary); flex: 0 0 auto; cursor: pointer; }
+    .check-row span { font-size: .92rem; }
+    .check-row input:checked + span { color: #64748b; text-decoration: line-through; text-decoration-color: #94a3b8; }
+    .right-column { display: grid; gap: 18px; position: sticky; top: 16px; }
+    .progress-wrap { padding: 19px 21px; }
+    .progress-top { display: flex; justify-content: space-between; gap: 12px; align-items: center; margin-bottom: 10px; }
+    .progress-top strong { font-size: .95rem; }
+    .progress-number { color: var(--primary); font-weight: 800; font-variant-numeric: tabular-nums; }
+    .progress-track { height: 9px; background: #eaf0f7; border-radius: 99px; overflow: hidden; }
+    .progress-bar { height: 100%; width: 0%; background: linear-gradient(90deg, #2563eb, #0ea5e9); border-radius: inherit; transition: width .2s ease; }
+    .progress-note { color: var(--muted); font-size: .82rem; margin: 9px 0 0; }
+    .report { padding: 20px 21px; }
+    .report-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+    .report-head h2 { margin: 0; font-size: 1.08rem; }
+    .report-head p { margin: 5px 0 0; color: var(--muted); font-size: .85rem; }
+    .report-content {
+      margin-top: 15px; min-height: 210px; max-height: 430px; overflow: auto;
+      border: 1px solid var(--line); background: #fbfdff; border-radius: 12px;
+      padding: 14px; white-space: pre-wrap; font: .88rem/1.65 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      color: #334155;
+    }
+    .empty { color: #94a3b8; font-family: inherit; }
+    .actions { display: grid; grid-template-columns: 1fr auto; gap: 9px; margin-top: 13px; }
+    button.action {
+      border: 0; border-radius: 11px; padding: 12px 15px; font: inherit; font-weight: 750;
+      cursor: pointer; transition: .15s ease;
+    }
+    .copy { color: white; background: var(--primary); }
+    .copy:hover { background: var(--primary-dark); transform: translateY(-1px); }
+    .copy:disabled { opacity: .45; cursor: not-allowed; transform: none; }
+    .clear { color: #475569; background: #eef2f7; }
+    .clear:hover { background: #e2e8f0; }
+    .hint { margin: 12px 0 0; color: var(--muted); font-size: .8rem; }
+    .toast {
+      position: fixed; left: 50%; bottom: 22px; transform: translate(-50%, 20px);
+      background: #0f172a; color: white; padding: 11px 17px; border-radius: 999px;
+      box-shadow: 0 8px 30px rgba(15,23,42,.2); opacity: 0; pointer-events: none;
+      transition: .2s ease; font-size: .88rem; z-index: 5;
+    }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+    footer { text-align: center; color: var(--muted); font-size: .8rem; margin-top: 20px; }
+    @media (max-width: 850px) {
+      .layout { grid-template-columns: 1fr; }
+      .right-column { position: static; }
+    }
+    @media (max-width: 520px) {
+      .container { width: min(100% - 20px, 1120px); margin-top: 12px; }
+      .hero { padding: 23px 20px; border-radius: 18px; }
+      .panel-head { padding: 18px 17px 13px; }
+      .scenario-list { padding: 10px; }
+      .scenario-title { padding: 13px; }
+      .scenario-body { padding: 4px 13px 10px; }
+      .progress-wrap, .report { padding: 17px; }
+      .actions { grid-template-columns: 1fr; }
+      .clear { order: 2; }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header class="hero">
+      <div class="eyebrow">Herramienta de atención · CNT</div>
+      <h1>Checklist de Validaciones SMA</h1>
+      <p>Selecciona las comprobaciones que realizaste durante la atención. El reporte se actualizará automáticamente y quedará listo para copiar.</p>
+    </header>
+
+    <section class="layout">
+      <div class="panel">
+        <div class="panel-head">
+          <h2>Validaciones por escenario</h2>
+          <p>Marca únicamente las acciones que efectivamente realizaste con el cliente.</p>
+        </div>
+        <div class="scenario-list" id="scenarioList"></div>
+      </div>
+
+      <aside class="right-column">
+        <section class="panel progress-wrap">
+          <div class="progress-top">
+            <strong>Progreso de validaciones</strong>
+            <span class="progress-number" id="progressText">0 / 23</span>
+          </div>
+          <div class="progress-track"><div class="progress-bar" id="progressBar"></div></div>
+          <p class="progress-note" id="progressNote">Aún no has seleccionado validaciones.</p>
+        </section>
+
+        <section class="panel report">
+          <div class="report-head">
+            <div>
+              <h2>Reporte para copiar</h2>
+              <p>Se muestran los escenarios que tengan validaciones seleccionadas.</p>
+            </div>
+          </div>
+          <div class="report-content" id="reportContent" aria-live="polite"><span class="empty">Las validaciones seleccionadas aparecerán aquí.</span></div>
+          <div class="actions">
+            <button class="action copy" id="copyBtn" disabled>Copiar reporte</button>
+            <button class="action clear" id="clearBtn">Limpiar selección</button>
+          </div>
+          <p class="hint">El texto copiado incluye solo las validaciones marcadas, agrupadas por escenario.</p>
+        </section>
+      </aside>
+    </section>
+    <footer>Checklist SMA · Uso de apoyo para documentación de atenciones</footer>
+  </main>
+
+  <div class="toast" id="toast" role="status">Reporte copiado correctamente.</div>
+
+  <script>
+    const scenarios = [
+      {
+        title: "Cobertura",
+        subtitle: "Problemas de señal o cobertura",
+        items: [
+          "Se consulta ubicación o dirección exacta.",
+          "Se reporta por qué el problema persiste.",
+          "Se configura manual o automáticamente la red desde el celular del cliente.",
+          "Se verifica el APN en el aplicativo HLR.",
+          "Se ayuda al cliente a configurar el APN en su celular.",
+          "Se comprueba que el dispositivo sea compatible.",
+          "Se indica al cliente que reinicie el dispositivo.",
+          "Se realiza un reseteo a nivel de sistema para darle un refresh; se indica al cliente que, luego de 15 a 20 minutos, verifique la cobertura y navegación."
+        ]
+      },
+      {
+        title: "Lentitud",
+        subtitle: "Navegación lenta o intermitente",
+        items: [
+          "Se verifica en HLR si la línea aparece registrada.",
+          "Se indica al cliente cerrar las aplicaciones en segundo plano.",
+          "Se indica al cliente liberar espacio en la memoria caché.",
+          "Se indica al cliente colocar el equipo en modo avión y luego desactivarlo.",
+          "Se configura manual o automáticamente la red desde el celular del cliente.",
+          "Se verifica el consumo de datos a nivel de sistema, considerando que es un plan ilimitado y que estos planes tienen un rango de velocidad. Consumo/rango de velocidad: __________.",
+          "Se verifica el consumo de datos a nivel de sistema. Consumo de datos de su plan: __________.",
+          "Se realiza un reseteo a nivel de sistema para darle un refresh; se indica al cliente que, luego de 15 a 20 minutos, verifique la cobertura y navegación."
+        ]
+      },
+      {
+        title: "No navega en Internet",
+        subtitle: "No funciona la conexión de datos móviles",
+        items: [
+          "Se confirma que el paquete de datos esté vigente.",
+          "Se indica al cliente activar y desactivar los datos móviles.",
+          "Se ayuda al cliente a configurar el modo de red 3G/4G/5G.",
+          "Se ayuda al cliente a configurar el roaming de datos.",
+          "Se ayuda al cliente a configurar el APN desde su celular.",
+          "Se indica al cliente probar la SIM en otro equipo.",
+          "Se realiza un reseteo a nivel de sistema para darle un refresh; se indica al cliente que, luego de 15 a 20 minutos, verifique la cobertura y navegación."
+        ]
+      },
+      {
+        title: "No entran / no salen llamadas",
+        subtitle: "Problemas con llamadas entrantes o salientes",
+        items: [
+          "Se valida en HLR el registro de la línea.",
+          "Se verifican los desvíos de llamadas.",
+          "Se indica al cliente probar la SIM en otro equipo.",
+          "Se indica al cliente reiniciar el equipo.",
+          "Se verifica si existe suspensión bidireccional.",
+          "Se realiza un reseteo a nivel de sistema para darle un refresh; se indica al cliente que, luego de 15 a 20 minutos, verifique la cobertura y navegación."
+        ]
+      }
+    ];
+
+    const scenarioList = document.getElementById("scenarioList");
+    const reportContent = document.getElementById("reportContent");
+    const copyBtn = document.getElementById("copyBtn");
+    const progressText = document.getElementById("progressText");
+    const progressBar = document.getElementById("progressBar");
+    const progressNote = document.getElementById("progressNote");
+    const toast = document.getElementById("toast");
+    const total = scenarios.reduce((sum, scenario) => sum + scenario.items.length, 0);
+
+    function renderScenarios() {
+      scenarios.forEach((scenario, scenarioIndex) => {
+        const card = document.createElement("section");
+        card.className = "scenario";
+
+        const heading = document.createElement("button");
+        heading.className = "scenario-title";
+        heading.type = "button";
+        heading.setAttribute("aria-expanded", "true");
+        heading.innerHTML = `
+          <span><strong>${scenario.title}</strong><small>${scenario.subtitle}</small></span>
+          <span class="scenario-count" id="count-${scenarioIndex}">0 / ${scenario.items.length}</span>
+        `;
+
+        const body = document.createElement("div");
+        body.className = "scenario-body";
+        body.id = `body-${scenarioIndex}`;
+
+        scenario.items.forEach((item, itemIndex) => {
+          const label = document.createElement("label");
+          label.className = "check-row";
+
+          const checkbox = document.createElement("input");
+          checkbox.type = "checkbox";
+          checkbox.dataset.scenario = scenarioIndex;
+          checkbox.dataset.item = itemIndex;
+          checkbox.addEventListener("change", updateReport);
+
+          const text = document.createElement("span");
+          text.textContent = item;
+          label.append(checkbox, text);
+          body.appendChild(label);
+        });
+
+        heading.addEventListener("click", () => {
+          const isOpen = heading.getAttribute("aria-expanded") === "true";
+          heading.setAttribute("aria-expanded", String(!isOpen));
+          body.hidden = isOpen;
+        });
+
+        card.append(heading, body);
+        scenarioList.appendChild(card);
+      });
+    }
+
+    function getSelectedReport() {
+      const selected = scenarios.map((scenario, index) => {
+        const items = [...document.querySelectorAll(`input[data-scenario="${index}"]:checked`)]
+          .map(input => scenario.items[Number(input.dataset.item)]);
+        return { title: scenario.title, items };
+      }).filter(group => group.items.length);
+
+      if (!selected.length) return "";
+
+      const lines = ["VALIDACIONES REALIZADAS – SOPORTE SMA", ""];
+      selected.forEach(group => {
+        lines.push(group.title.toUpperCase() + ":");
+        group.items.forEach(item => lines.push("• " + item));
+        lines.push("");
+      });
+      return lines.join("\n").trim();
+    }
+
+    function updateReport() {
+      const checked = [...document.querySelectorAll('input[type="checkbox"]:checked')];
+      const count = checked.length;
+      progressText.textContent = `${count} / ${total}`;
+      progressBar.style.width = `${(count / total) * 100}%`;
+      progressNote.textContent = count === 0
+        ? "Aún no has seleccionado validaciones."
+        : count === total
+          ? "¡Todas las validaciones están seleccionadas!"
+          : `Has seleccionado ${count} validación${count === 1 ? "" : "es"}.`;
+
+      scenarios.forEach((scenario, index) => {
+        const scenarioCount = document.querySelectorAll(`input[data-scenario="${index}"]:checked`).length;
+        document.getElementById(`count-${index}`).textContent = `${scenarioCount} / ${scenario.items.length}`;
+      });
+
+      const report = getSelectedReport();
+      reportContent.textContent = report || "Las validaciones seleccionadas aparecerán aquí.";
+      if (!report) reportContent.classList.add("empty");
+      else reportContent.classList.remove("empty");
+      copyBtn.disabled = !report;
+    }
+
+    async function copyReport() {
+      const report = getSelectedReport();
+      if (!report) return;
+      try {
+        await navigator.clipboard.writeText(report);
+      } catch (error) {
+        const temporary = document.createElement("textarea");
+        temporary.value = report;
+        temporary.style.position = "fixed";
+        temporary.style.opacity = "0";
+        document.body.appendChild(temporary);
+        temporary.select();
+        document.execCommand("copy");
+        temporary.remove();
+      }
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 2200);
+    }
+
+    copyBtn.addEventListener("click", copyReport);
+    document.getElementById("clearBtn").addEventListener("click", () => {
+      document.querySelectorAll('input[type="checkbox"]').forEach(input => input.checked = false);
+      updateReport();
+    });
+
+    renderScenarios();
+    updateReport();
+  </script>
+</body>
+</html>
