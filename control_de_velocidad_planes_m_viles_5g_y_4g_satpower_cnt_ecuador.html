@@ -1,0 +1,3006 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Control de Velocidad Planes Móviles 5G y 4G Satpower | CNT Ecuador</title>
+    <style>
+        /* ==========================================================================
+           1. VARIABLES CORPORATIVAS CNT Y SISTEMA DE DISEÑO
+           ========================================================================== */
+        :root {
+            --cnt-navy-deep: #002D5A;
+            --cnt-navy: #004481;
+            --cnt-cyan: #00A3E0;
+            --cnt-cyan-dark: #007EB0;
+            --cnt-cyan-light: #E6F6FD;
+            --bg-page: #F1F5F9;
+            --bg-card: #FFFFFF;
+            --bg-subtle: #F8FAFC;
+            --text-main: #0F172A;
+            --text-muted: #475569;
+            --text-light: #64748B;
+            --border-color: #CBD5E1;
+            --border-soft: #E2E8F0;
+            --radius-lg: 16px;
+            --radius-md: 12px;
+            --radius-sm: 8px;
+            --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+            --shadow-md: 0 4px 12px rgba(0, 45, 90, 0.08);
+            --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        }
+
+        /* ==========================================================================
+           2. RESET Y ESTRUCTURA BASE
+           ========================================================================== */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background-color: var(--bg-page);
+            color: var(--text-main);
+            line-height: 1.5;
+            min-height: 100vh;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1260px;
+            margin: 0 auto;
+            padding: 1.25rem;
+        }
+
+        /* ==========================================================================
+           3. ENCABEZADO CORPORATIVO CNT Y PESTAÑAS SUPERIORES
+           ========================================================================== */
+        .cnt-header {
+            background: linear-gradient(135deg, var(--cnt-navy-deep) 0%, var(--cnt-navy) 65%, #00569E 100%);
+            color: #FFFFFF;
+            border-bottom: 4px solid var(--cnt-cyan);
+            box-shadow: var(--shadow-md);
+        }
+
+        .header-inner {
+            max-width: 1260px;
+            margin: 0 auto;
+            padding: 1.25rem;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+
+        .header-title-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.4rem;
+        }
+
+        .header-badge-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .badge-canal {
+            background-color: rgba(255, 255, 255, 0.16);
+            border: 1px solid rgba(255, 255, 255, 0.28);
+            color: #E0F2FE;
+            font-size: 0.74rem;
+            font-weight: 700;
+            padding: 0.22rem 0.6rem;
+            border-radius: 6px;
+            letter-spacing: 0.03em;
+            text-transform: uppercase;
+        }
+
+        .badge-tech {
+            background-color: var(--cnt-cyan);
+            color: #001E3C;
+            font-size: 0.72rem;
+            font-weight: 800;
+            padding: 0.22rem 0.55rem;
+            border-radius: 6px;
+            letter-spacing: 0.04em;
+        }
+
+        .cnt-header h1 {
+            font-size: clamp(1.2rem, 2.5vw, 1.72rem);
+            font-weight: 800;
+            letter-spacing: -0.01em;
+            color: #FFFFFF;
+            line-height: 1.2;
+        }
+
+        .cnt-header p {
+            font-size: 0.88rem;
+            color: #BAE6FD;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .cnt-logo-box {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            background: rgba(0, 20, 42, 0.48);
+            padding: 0.5rem 0.95rem;
+            border-radius: var(--radius-md);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+        }
+
+        .category-tabs-bar {
+            background-color: #001D3B;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .category-tabs-inner {
+            max-width: 1260px;
+            margin: 0 auto;
+            padding: 0.65rem 1.25rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.65rem;
+        }
+
+        .cat-tab-btn {
+            flex: 1 1 220px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.65rem;
+            padding: 0.78rem 1.1rem;
+            border-radius: 10px;
+            border: 1.5px solid rgba(255, 255, 255, 0.18);
+            background-color: rgba(255, 255, 255, 0.06);
+            color: #CBD5E1;
+            font-size: 0.92rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.18s ease;
+        }
+
+        .cat-tab-btn:hover {
+            background-color: rgba(255, 255, 255, 0.14);
+            color: #FFFFFF;
+        }
+
+        .cat-tab-btn.active {
+            background-color: #FFFFFF;
+            color: var(--cnt-navy-deep);
+            border-color: var(--cnt-cyan);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+        }
+
+        .cat-tab-pill {
+            font-size: 0.7rem;
+            font-weight: 800;
+            padding: 0.18rem 0.52rem;
+            border-radius: 5px;
+            background-color: rgba(0, 163, 224, 0.24);
+            color: #7DD3FC;
+            text-transform: uppercase;
+        }
+
+        .cat-tab-btn.active .cat-tab-pill {
+            background-color: var(--cnt-navy-deep);
+            color: var(--cnt-cyan);
+        }
+
+        .tab-view {
+            display: none;
+            animation: fadeInTab 0.22s ease;
+        }
+
+        .tab-view.active {
+            display: block;
+        }
+
+        @keyframes fadeInTab {
+            from { opacity: 0; transform: translateY(4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ==========================================================================
+           4. PANELES PRINCIPALES
+           ========================================================================== */
+        .panel {
+            background-color: var(--bg-card);
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border-soft);
+            box-shadow: var(--shadow-sm);
+            margin-bottom: 1.5rem;
+            overflow: hidden;
+        }
+
+        .panel-header {
+            background-color: var(--bg-subtle);
+            padding: 1rem 1.25rem;
+            border-bottom: 1px solid var(--border-soft);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+        }
+
+        .panel-title-wrap {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .icon-box {
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            background-color: var(--cnt-navy-deep);
+            color: var(--cnt-cyan);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .panel-title {
+            font-size: 1.04rem;
+            font-weight: 700;
+            color: var(--cnt-navy-deep);
+        }
+
+        .panel-subtitle {
+            font-size: 0.8rem;
+            color: var(--text-light);
+        }
+
+        .panel-body {
+            padding: 1.25rem;
+        }
+
+        /* ==========================================================================
+           5. CONVERTIDOR TRIPLE SINCRONIZADO (BYTES <-> MB <-> GB)
+           ========================================================================== */
+        .simulator-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+        }
+
+        @media (min-width: 980px) {
+            .simulator-grid {
+                grid-template-columns: 5.3fr 6.7fr;
+                align-items: start;
+            }
+        }
+
+        .converter-box {
+            background-color: var(--bg-subtle);
+            border: 1px solid var(--border-soft);
+            border-radius: var(--radius-md);
+            padding: 1.15rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .step-header {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.4rem;
+            margin-bottom: 0.4rem;
+        }
+
+        .step-label {
+            font-size: 0.73rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: var(--text-muted);
+        }
+
+        .factor-tag {
+            font-size: 0.72rem;
+            font-weight: 700;
+            color: var(--cnt-cyan-dark);
+            background-color: var(--cnt-cyan-light);
+            padding: 0.16rem 0.52rem;
+            border-radius: 6px;
+        }
+
+        .std-toggle-group {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.35rem;
+            background-color: #E2E8F0;
+            padding: 0.25rem;
+            border-radius: 10px;
+        }
+
+        .std-btn {
+            border: none;
+            background: transparent;
+            padding: 0.5rem 0.55rem;
+            border-radius: 8px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: all 0.18s ease;
+        }
+
+        .std-btn:hover {
+            color: var(--cnt-navy-deep);
+        }
+
+        .std-btn.active {
+            background-color: #FFFFFF;
+            color: var(--cnt-navy-deep);
+            font-weight: 700;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        .inputs-card {
+            background-color: #FFFFFF;
+            border: 1px solid var(--border-soft);
+            border-radius: var(--radius-md);
+            padding: 0.95rem;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .triple-input-row {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 0.65rem;
+            align-items: end;
+            margin-top: 0.5rem;
+        }
+
+        @media (min-width: 560px) {
+            .triple-input-row {
+                grid-template-columns: 1.3fr 1fr 0.9fr;
+            }
+        }
+
+        .input-group label {
+            display: block;
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            margin-bottom: 0.28rem;
+        }
+
+        .input-group.unit-accent label {
+            color: var(--cnt-cyan-dark);
+        }
+
+        .input-wrapper {
+            display: flex;
+            align-items: center;
+            background-color: var(--bg-subtle);
+            border: 1.5px solid var(--border-color);
+            border-radius: var(--radius-sm);
+            padding: 0.5rem 0.65rem;
+            transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+        }
+
+        .input-wrapper:focus-within {
+            background-color: #FFFFFF;
+            border-color: var(--cnt-cyan);
+            box-shadow: 0 0 0 3px rgba(0, 163, 224, 0.18);
+        }
+
+        .input-group.unit-accent .input-wrapper {
+            background-color: #F0F9FF;
+            border-color: #7DD3FC;
+        }
+
+        .input-group.unit-accent .input-wrapper:focus-within {
+            background-color: #FFFFFF;
+            border-color: var(--cnt-cyan);
+        }
+
+        .num-input {
+            width: 100%;
+            border: none;
+            background: transparent;
+            font-family: var(--font-mono);
+            font-size: 0.98rem;
+            font-weight: 700;
+            color: var(--cnt-navy-deep);
+            text-align: right;
+            outline: none;
+        }
+
+        .unit-suffix {
+            margin-left: 0.4rem;
+            font-size: 0.75rem;
+            font-weight: 800;
+            color: var(--text-light);
+            user-select: none;
+        }
+
+        .input-group.unit-accent .unit-suffix {
+            color: var(--cnt-cyan-dark);
+        }
+
+        .conversion-summary-bar {
+            margin-top: 0.75rem;
+            padding-top: 0.65rem;
+            border-top: 1px dashed var(--border-soft);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.45rem;
+            font-size: 0.78rem;
+        }
+
+        .actions-inline {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .btn-paste {
+            border: 1px solid #7DD3FC;
+            background-color: #F0F9FF;
+            color: var(--cnt-navy-deep);
+            font-size: 0.74rem;
+            font-weight: 700;
+            padding: 0.3rem 0.62rem;
+            border-radius: 6px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+            transition: all 0.15s ease;
+        }
+
+        .btn-paste:hover {
+            border-color: var(--cnt-cyan);
+            background-color: var(--cnt-cyan-light);
+        }
+
+        .btn-clear {
+            border: 1px solid var(--border-color);
+            background-color: #FFFFFF;
+            color: var(--text-muted);
+            font-size: 0.74rem;
+            font-weight: 700;
+            padding: 0.3rem 0.62rem;
+            border-radius: 6px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+            transition: all 0.15s ease;
+        }
+
+        .btn-clear:hover {
+            border-color: #EF4444;
+            color: #DC2626;
+            background-color: #FEF2F2;
+        }
+
+        /* Slider Personalizado */
+        .range-slider {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 100%;
+            height: 10px;
+            border-radius: 999px;
+            background: #CBD5E1;
+            outline: none;
+            cursor: pointer;
+            margin: 0.5rem 0;
+        }
+
+        .range-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: var(--cnt-navy-deep);
+            border: 3px solid var(--cnt-cyan);
+            cursor: pointer;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.25);
+            transition: transform 0.12s ease;
+        }
+
+        .range-slider::-webkit-slider-thumb:hover {
+            transform: scale(1.1);
+        }
+
+        .range-slider::-moz-range-thumb {
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: var(--cnt-navy-deep);
+            border: 3px solid var(--cnt-cyan);
+            cursor: pointer;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.25);
+        }
+
+        .slider-ticks {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.71rem;
+            font-weight: 600;
+            color: var(--text-light);
+        }
+
+        .presets-wrap {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.4rem;
+            margin-top: 0.35rem;
+        }
+
+        .preset-btn {
+            background-color: #FFFFFF;
+            border: 1px solid var(--border-color);
+            color: var(--cnt-navy-deep);
+            font-size: 0.73rem;
+            font-weight: 700;
+            padding: 0.36rem 0.58rem;
+            border-radius: 7px;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .preset-btn:hover {
+            border-color: var(--cnt-cyan);
+            background-color: var(--cnt-cyan-light);
+        }
+
+        .preset-btn span {
+            color: var(--text-light);
+            font-weight: 600;
+        }
+
+        /* ==========================================================================
+           6. TARJETAS DE DIAGNÓSTICO SIMULTÁNEO
+           ========================================================================== */
+        .diagnostic-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1rem;
+        }
+
+        @media (min-width: 640px) {
+            .diagnostic-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .diag-card {
+            background-color: #FFFFFF;
+            border: 2px solid var(--border-soft);
+            border-radius: var(--radius-md);
+            padding: 1.15rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 0.85rem;
+            box-shadow: var(--shadow-sm);
+            transition: border-color 0.2s ease;
+        }
+
+        .diag-card:hover {
+            border-color: var(--cnt-cyan);
+        }
+
+        .diag-card-top {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.45rem;
+        }
+
+        .plan-pill {
+            background-color: var(--cnt-navy-deep);
+            color: #FFFFFF;
+            font-size: 0.78rem;
+            font-weight: 800;
+            padding: 0.3rem 0.68rem;
+            border-radius: 7px;
+            letter-spacing: 0.01em;
+        }
+
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            font-size: 0.72rem;
+            font-weight: 800;
+            padding: 0.24rem 0.6rem;
+            border-radius: 999px;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+
+        .tier-green { background-color: #DCFCE7; color: #166534; }
+        .tier-green .status-dot { background-color: #16A34A; }
+
+        .tier-blue { background-color: #E0F2FE; color: #075985; }
+        .tier-blue .status-dot { background-color: #0284C7; }
+
+        .tier-amber { background-color: #FEF3C7; color: #92400E; }
+        .tier-amber .status-dot { background-color: #D97706; }
+
+        .tier-red { background-color: #FEE2E2; color: #991B1B; }
+        .tier-red .status-dot { background-color: #DC2626; }
+
+        .eval-consumption {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            background-color: var(--bg-subtle);
+            padding: 0.45rem 0.65rem;
+            border-radius: 7px;
+            border: 1px solid var(--border-soft);
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            font-family: var(--font-mono);
+        }
+
+        .speed-block {
+            padding: 0.2rem 0;
+        }
+
+        .speed-caption {
+            font-size: 0.72rem;
+            font-weight: 700;
+            color: var(--text-light);
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+        }
+
+        .speed-value {
+            font-size: clamp(1.3rem, 2.2vw, 1.62rem);
+            font-weight: 900;
+            color: var(--cnt-navy-deep);
+            letter-spacing: -0.02em;
+            margin-top: 0.15rem;
+        }
+
+        .progress-section {
+            display: flex;
+            flex-direction: column;
+            gap: 0.35rem;
+        }
+
+        .progress-labels {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.73rem;
+            font-weight: 700;
+            color: var(--text-muted);
+        }
+
+        .progress-track {
+            width: 100%;
+            height: 9px;
+            background-color: #E2E8F0;
+            border-radius: 999px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            border-radius: 999px;
+            transition: width 0.25s ease, background-color 0.25s ease;
+        }
+
+        .fill-green { background-color: #16A34A; }
+        .fill-blue { background-color: #0284C7; }
+        .fill-amber { background-color: #D97706; }
+        .fill-red { background-color: #DC2626; }
+
+        .range-footer {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.35rem;
+            padding-top: 0.65rem;
+            border-top: 1px solid var(--border-soft);
+            font-size: 0.77rem;
+        }
+
+        .range-active-text {
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .remaining-text {
+            font-weight: 800;
+            color: var(--cnt-cyan-dark);
+        }
+
+        .btn-copy-crm {
+            width: 100%;
+            border: none;
+            background-color: var(--cnt-navy);
+            color: #FFFFFF;
+            font-size: 0.82rem;
+            font-weight: 700;
+            padding: 0.68rem 0.9rem;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.45rem;
+            transition: background-color 0.18s ease, transform 0.1s ease;
+        }
+
+        .btn-copy-crm:hover {
+            background-color: var(--cnt-navy-deep);
+        }
+
+        .btn-copy-crm:active {
+            transform: scale(0.98);
+        }
+
+        .btn-copy-crm.copied {
+            background-color: #15803D !important;
+        }
+
+        /* ==========================================================================
+           7. TABLAS OFICIALES Y BENEFICIOS COMERCIALES
+           ========================================================================== */
+        .tables-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+        }
+
+        @media (min-width: 840px) {
+            .tables-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .plan-ref-box {
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            background-color: #FFFFFF;
+        }
+
+        .plan-dotted-header {
+            margin: 0.9rem;
+            padding: 0.85rem 1rem;
+            border: 2px dashed var(--cnt-navy);
+            border-radius: var(--radius-sm);
+            background-color: #F0F7FF;
+        }
+
+        .plan-dotted-header h3 {
+            font-size: 1.02rem;
+            font-weight: 800;
+            color: var(--cnt-navy-deep);
+            margin-bottom: 0.35rem;
+        }
+
+        .plan-dotted-header ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+            font-size: 0.84rem;
+            color: var(--text-main);
+        }
+
+        .plan-dotted-header li {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.45rem;
+        }
+
+        .plan-dotted-header li::before {
+            content: "○";
+            color: var(--cnt-navy);
+            font-weight: 900;
+        }
+
+        .commercial-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0.45rem;
+            margin-top: 0.65rem;
+        }
+
+        @media (min-width: 520px) {
+            .commercial-grid {
+                grid-template-columns: repeat(5, 1fr);
+            }
+        }
+
+        .comm-item {
+            background-color: #FFFFFF;
+            border: 1px solid #BFDBFE;
+            border-radius: 7px;
+            padding: 0.45rem 0.45rem;
+            text-align: center;
+        }
+
+        .comm-label {
+            font-size: 0.64rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            color: var(--cnt-navy);
+            letter-spacing: 0.02em;
+            margin-bottom: 0.2rem;
+        }
+
+        .comm-val {
+            font-size: 0.74rem;
+            font-weight: 700;
+            color: var(--text-main);
+            line-height: 1.25;
+        }
+
+        .table-wrap {
+            padding: 0 0.9rem 0.9rem 0.9rem;
+            overflow-x: auto;
+        }
+
+        .cnt-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.87rem;
+            border: 1.5px solid var(--cnt-navy-deep);
+        }
+
+        .cnt-table thead th {
+            background-color: var(--cnt-navy-deep);
+            color: #FFFFFF;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            padding: 0.65rem 0.75rem;
+            border: 1px solid #1E3A5F;
+            text-align: center;
+        }
+
+        .cnt-table tbody tr {
+            background-color: #E2EEF8;
+            transition: background-color 0.15s ease;
+            cursor: pointer;
+        }
+
+        .cnt-table tbody tr:nth-child(even) {
+            background-color: #D4E6F5;
+        }
+
+        .cnt-table tbody tr:hover {
+            background-color: #BAE0FA;
+        }
+
+        .cnt-table tbody td {
+            padding: 0.65rem 0.75rem;
+            border: 1px solid #64748B;
+            text-align: center;
+            font-weight: 600;
+            color: #0F172A;
+        }
+
+        .cnt-table tbody tr.row-active {
+            background-color: #FEF08A !important;
+            outline: 2px solid #CA8A04;
+            outline-offset: -2px;
+        }
+
+        .cnt-table tbody tr.row-active td {
+            font-weight: 800;
+            color: #002D5A;
+        }
+
+        .active-marker {
+            display: inline-block;
+            background-color: var(--cnt-navy-deep);
+            color: #FFFFFF;
+            font-size: 0.66rem;
+            font-weight: 800;
+            padding: 0.12rem 0.45rem;
+            border-radius: 4px;
+            margin-left: 0.35rem;
+            vertical-align: middle;
+        }
+
+        /* ==========================================================================
+           8. POLÍTICAS Y CONDICIONES OFICIALES
+           ========================================================================== */
+        .policies-panel {
+            background-color: #FFFFFF;
+            border: 1px solid var(--border-soft);
+            border-left: 5px solid var(--cnt-navy-deep);
+            border-radius: var(--radius-md);
+            padding: 1.15rem 1.25rem;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .policies-title {
+            margin-bottom: 0.6rem;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 0.02em;
+        }
+
+        .policies-title-left {
+            display: flex;
+            align-items: center;
+            gap: 0.45rem;
+            font-size: 0.92rem;
+            font-weight: 800;
+            color: var(--cnt-navy-deep);
+        }
+
+        .policies-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.55rem;
+            font-size: 0.88rem;
+            color: var(--text-main);
+        }
+
+        .policies-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.6rem;
+        }
+
+        .policies-list li::before {
+            content: "○";
+            color: var(--cnt-cyan-dark);
+            font-weight: 900;
+            flex-shrink: 0;
+        }
+
+        .app-footer {
+            text-align: center;
+            padding: 1.25rem 0 0.5rem 0;
+            font-size: 0.78rem;
+            color: var(--text-light);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ======================================================================
+         ENCABEZADO CORPORATIVO CNT Y NAVEGACIÓN SUPERIOR
+         ====================================================================== -->
+    <header class="cnt-header">
+        <div class="header-inner">
+            <div class="header-title-group">
+                <div class="header-badge-row">
+                    <span id="header-tech-badge" class="badge-tech">RED 5G</span>
+                    <span class="badge-canal">Canal Directo e Indirecto · CNT Ecuador</span>
+                </div>
+                <h1 id="header-main-title">PLAN MÓVIL 5G SERVIDOR PÚBLICO SATPOWER</h1>
+                <p>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                    </svg>
+                    Políticas y condiciones — Consola de cálculo de velocidad y soporte Omnicanal CRM
+                </p>
+            </div>
+
+            <div class="cnt-logo-box" aria-label="Corporación Nacional de Telecomunicaciones CNT">
+                <svg width="96" height="40" viewBox="0 0 130 54" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Logo CNT">
+                    <text x="6" y="42" fill="#FFFFFF" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-style="italic" font-size="42" letter-spacing="-2">cnt</text>
+                    <path d="M98 11C104 6 114 7 118 13C122 19 119 27 112 30" stroke="#00A3E0" stroke-width="4.5" stroke-linecap="round"/>
+                    <path d="M102 18C106 15 111 16 113 19C115 22 113 26 109 28" stroke="#7DD3FC" stroke-width="3.5" stroke-linecap="round"/>
+                    <circle cx="105" cy="24" r="3" fill="#FFFFFF"/>
+                </svg>
+            </div>
+        </div>
+
+        <!-- PESTAÑAS DE NAVEGACIÓN -->
+        <nav class="category-tabs-bar" aria-label="Módulos de Planes Satpower">
+            <div class="category-tabs-inner">
+                <button type="button" id="tab-btn-5g" class="cat-tab-btn active" data-tab="5g">
+                    <span class="cat-tab-pill">5G SP</span>
+                    <span>5G Servidor Público</span>
+                </button>
+                <button type="button" id="tab-btn-4g" class="cat-tab-btn" data-tab="4g">
+                    <span class="cat-tab-pill">4G</span>
+                    <span>4G Satpower</span>
+                </button>
+                <button type="button" id="tab-btn-5g-sat" class="cat-tab-btn" data-tab="5g-sat">
+                    <span class="cat-tab-pill">5G</span>
+                    <span>5G Satpower</span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container">
+
+        <!-- ==================================================================
+             PESTAÑA 1: PLANES 5G SERVIDOR PÚBLICO ($24,99 Y $38,99)
+             ================================================================== -->
+        <div id="view-5g" class="tab-view active">
+            <section class="panel" aria-labelledby="sim-heading-5g">
+                <div class="panel-header">
+                    <div class="panel-title-wrap">
+                        <div class="icon-box" aria-hidden="true">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="17 1 21 5 17 9"></polyline>
+                                <path d="M3 11V9a4 4 0 0 1 4-4h14"></path>
+                                <polyline points="7 23 3 19 7 15"></polyline>
+                                <path d="M21 13v2a4 4 0 0 1-4 4H3"></path>
+                            </svg>
+                        </div>
+                        <div>
+                            <h2 id="sim-heading-5g" class="panel-title">Convertidor Triple Bytes (B) ↔ Megabytes (MB) ↔ Gigabytes (GB) — 5G Servidor Público</h2>
+                            <p class="panel-subtitle">Ingresa o pega el consumo de Omnicanal CRM en Bytes, MB o GB para evaluar ambos planes 5G</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="panel-body">
+                    <div class="simulator-grid">
+
+                        <!-- COLUMNA IZQUIERDA: CONVERTIDOR 5G -->
+                        <div class="converter-box">
+                            <div>
+                                <div class="step-header">
+                                    <span class="step-label">1. Estándar de conversión</span>
+                                    <span id="factor-badge-5g" class="factor-tag">1 GB = 1,073,741,824 B</span>
+                                </div>
+                                <div class="std-toggle-group" role="group" aria-label="Estándar de conversión de datos 5G">
+                                    <button type="button" id="btn-std-bin-5g" class="std-btn active" data-mode="bin">
+                                        Binario IEC (1024)
+                                    </button>
+                                    <button type="button" id="btn-std-dec-5g" class="std-btn" data-mode="dec">
+                                        Decimal SI (1000)
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="inputs-card">
+                                <div class="step-header">
+                                    <span class="step-label">2. Consumo acumulado (B / MB / GB)</span>
+                                    <div class="actions-inline">
+                                        <button type="button" id="btn-paste-5g" class="btn-paste" title="Pegar cifra en Bytes desde el portapapeles">
+                                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                                                <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path>
+                                                <rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect>
+                                            </svg>
+                                            <span id="btn-paste-label-5g">Pegar Bytes</span>
+                                        </button>
+                                        <button type="button" id="btn-clear-5g" class="btn-clear" title="Reiniciar valores a cero">
+                                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                                                <path d="M3 6h18"></path>
+                                                <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"></path>
+                                                <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"></path>
+                                            </svg>
+                                            Limpiar / 0
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <div class="triple-input-row">
+                                    <div class="input-group">
+                                        <label for="input-bytes-5g">Bytes (B)</label>
+                                        <div class="input-wrapper">
+                                            <input type="text" inputmode="numeric" id="input-bytes-5g" class="num-input" value="59055800320" placeholder="0" autocomplete="off">
+                                            <span class="unit-suffix">B</span>
+                                        </div>
+                                    </div>
+
+                                    <div class="input-group">
+                                        <label for="input-mb-5g">Megabytes (MB)</label>
+                                        <div class="input-wrapper">
+                                            <input type="text" inputmode="decimal" id="input-mb-5g" class="num-input" value="56320.00" placeholder="0.00" autocomplete="off">
+                                            <span class="unit-suffix">MB</span>
+                                        </div>
+                                    </div>
+
+                                    <div class="input-group unit-accent">
+                                        <label for="input-gb-5g">Gigabytes (GB)</label>
+                                        <div class="input-wrapper">
+                                            <input type="text" inputmode="decimal" id="input-gb-5g" class="num-input" value="55.00" placeholder="0.00" autocomplete="off">
+                                            <span class="unit-suffix">GB</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="conversion-summary-bar">
+                                    <span style="color: var(--text-light); font-weight: 600;">Desglose exacto:</span>
+                                    <strong id="exact-equivalence-5g" style="color: var(--cnt-navy-deep); font-family: var(--font-mono); font-size: 0.76rem;">59,055,800,320 B = 56,320.00 MB = 55.00 GB</strong>
+                                </div>
+                            </div>
+
+                            <div>
+                                <div class="step-header">
+                                    <span class="step-label">3. Simulación interactiva (0 a 180 GB)</span>
+                                    <span id="slider-label-gb-5g" class="factor-tag">55.00 GB</span>
+                                </div>
+                                <input type="range" id="gb-slider-5g" class="range-slider" min="0" max="180" step="0.5" value="55.00" aria-label="Control deslizante de Gigabytes 5G">
+                                <div class="slider-ticks">
+                                    <span>0 GB</span>
+                                    <span>50 GB</span>
+                                    <span>70 GB</span>
+                                    <span>100 GB</span>
+                                    <span>150 GB</span>
+                                    <span>180 GB</span>
+                                </div>
+                            </div>
+
+                            <div>
+                                <span class="step-label">4. Umbrales oficiales 5G (Clic para simular)</span>
+                                <div class="presets-wrap" id="presets-container-5g"></div>
+                            </div>
+                        </div>
+
+                        <!-- COLUMNA DERECHA: DIAGNÓSTICO SIMULTÁNEO 5G -->
+                        <div class="diagnostic-grid">
+                            <!-- TARJETA PLAN $24,99 -->
+                            <article class="diag-card" aria-labelledby="card-title-24">
+                                <div>
+                                    <div class="diag-card-top">
+                                        <span id="card-title-24" class="plan-pill">Plan de $24,99</span>
+                                        <span id="badge-24" class="status-badge tier-blue">
+                                            <span class="status-dot"></span>
+                                            <span id="badge-text-24">Reducción Nivel 1</span>
+                                        </span>
+                                    </div>
+
+                                    <div class="eval-consumption" style="margin-top: 0.75rem;">
+                                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                            <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
+                                            <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path>
+                                            <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path>
+                                        </svg>
+                                        <span id="eval-text-24">55.00 GB · 56,320 MB</span>
+                                    </div>
+
+                                    <div class="speed-block" style="margin-top: 0.65rem;">
+                                        <div class="speed-caption">Velocidad vigente (Bajada / Subida)</div>
+                                        <div id="speed-val-24" class="speed-value">Hasta 150Mbps / 50Mbps</div>
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <div class="progress-section">
+                                        <div class="progress-labels">
+                                            <span id="prog-label-24">Avance hacia 70 GB</span>
+                                            <span id="prog-pct-24">25%</span>
+                                        </div>
+                                        <div class="progress-track">
+                                            <div id="prog-fill-24" class="progress-fill fill-blue" style="width: 25%;"></div>
+                                        </div>
+                                    </div>
+
+                                    <div class="range-footer" style="margin-top: 0.65rem;">
+                                        <span id="range-text-24" class="range-active-text">Rango: De 50GB hasta 70GB</span>
+                                        <span id="rem-text-24" class="remaining-text">Faltan 15.00 GB</span>
+                                    </div>
+
+                                    <button type="button" id="copy-btn-24" class="btn-copy-crm" style="margin-top: 0.75rem;">
+                                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                                        </svg>
+                                        <span>Copiar Speech CRM ($24,99)</span>
+                                    </button>
+                                </div>
+                            </article>
+
+                            <!-- TARJETA PLAN $38,99 -->
+                            <article class="diag-card" aria-labelledby="card-title-38">
+                                <div>
+                                    <div class="diag-card-top">
+                                        <span id="card-title-38" class="plan-pill">Plan de $38,99</span>
+                                        <span id="badge-38" class="status-badge tier-green">
+                                            <span class="status-dot"></span>
+                                            <span id="badge-text-38">Velocidad Máxima</span>
+                                        </span>
+                                    </div>
+
+                                    <div class="eval-consumption" style="margin-top: 0.75rem;">
+                                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                            <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
+                                            <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path>
+                                            <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path>
+                                        </svg>
+                                        <span id="eval-text-38">55.00 GB · 56,320 MB</span>
+                                    </div>
+
+                                    <div class="speed-block" style="margin-top: 0.65rem;">
+                                        <div class="speed-caption">Velocidad vigente (Bajada / Subida)</div>
+                                        <div id="speed-val-38" class="speed-value">2Gbps / 1Gbps</div>
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <div class="progress-section">
+                                        <div class="progress-labels">
+                                            <span id="prog-label-38">Avance hacia 70 GB</span>
+                                            <span id="prog-pct-38">79%</span>
+                                        </div>
+                                        <div class="progress-track">
+                                            <div id="prog-fill-38" class="progress-fill fill-green" style="width: 79%;"></div>
+                                        </div>
+                                    </div>
+
+                                    <div class="range-footer" style="margin-top: 0.65rem;">
+                                        <span id="range-text-38" class="range-active-text">Rango: Hasta 70GB</span>
+                                        <span id="rem-text-38" class="remaining-text">Faltan 15.00 GB</span>
+                                    </div>
+
+                                    <button type="button" id="copy-btn-38" class="btn-copy-crm" style="margin-top: 0.75rem;">
+                                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                                        </svg>
+                                        <span>Copiar Speech CRM ($38,99)</span>
+                                    </button>
+                                </div>
+                            </article>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TABLAS OFICIALES 5G -->
+            <section class="panel" aria-labelledby="tables-heading-5g">
+                <div class="panel-header">
+                    <div class="panel-title-wrap">
+                        <div class="icon-box" aria-hidden="true">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                                <line x1="3" y1="9" x2="21" y2="9"></line>
+                                <line x1="3" y1="15" x2="21" y2="15"></line>
+                                <line x1="12" y1="9" x2="12" y2="21"></line>
+                            </svg>
+                        </div>
+                        <div>
+                            <h2 id="tables-heading-5g" class="panel-title">GIGAS ILIMITADAS 5G — Tablas Oficiales de Controles de Velocidad</h2>
+                            <p class="panel-subtitle">La fila resaltada en amarillo indica el rango vigente. Haz clic en cualquier fila para simular ese tramo.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="panel-body">
+                    <div class="tables-grid">
+                        <div class="plan-ref-box">
+                            <div class="plan-dotted-header">
+                                <h3>Plan de $38,99:</h3>
+                                <ul>
+                                    <li>Incluye gigas ilimitada para uso en toda navegación.</li>
+                                    <li>Aplica los siguientes controles de velocidad:</li>
+                                </ul>
+                            </div>
+                            <div class="table-wrap">
+                                <table class="cnt-table" aria-label="Tabla de velocidad Plan de 38,99 dólares">
+                                    <thead>
+                                        <tr>
+                                            <th>VELOCIDAD</th>
+                                            <th>RANGO</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="tbody-38"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- ==================================================================
+             PESTAÑA 2: PLANES MÓVIL 4G SATPOWER ($25,99 + IMP Y $38 + IMP)
+             ================================================================== -->
+        <div id="view-4g" class="tab-view">
+            <section class="panel" aria-labelledby="sim-heading-4g">
+                <div class="panel-header">
+                    <div class="panel-title-wrap">
+                        <div class="icon-box" aria-hidden="true">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="17 1 21 5 17 9"></polyline>
+                                <path d="M3 11V9a4 4 0 0 1 4-4h14"></path>
+                                <polyline points="7 23 3 19 7 15"></polyline>
+                                <path d="M21 13v2a4 4 0 0 1-4 4H3"></path>
+                            </svg>
+                        </div>
+                        <div>
+                            <h2 id="sim-heading-4g" class="panel-title">Convertidor Triple Bytes (B) ↔ Megabytes (MB) ↔ Gigabytes (GB) — 4G Satpower</h2>
+                            <p class="panel-subtitle">Ingresa o pega el consumo de Omnicanal CRM en Bytes, MB o GB para evaluar 4G Ultra Navegación y 4G Ilimitado</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="panel-body">
+                    <div class="simulator-grid">
+
+                        <!-- COLUMNA IZQUIERDA: CONVERTIDOR 4G -->
+                        <div class="converter-box">
+                            <div>
+                                <div class="step-header">
+                                    <span class="step-label">1. Estándar de conversión</span>
+                                    <span id="factor-badge-4g" class="factor-tag">1 GB = 1,024 MB</span>
+                                </div>
+                                <div class="std-toggle-group" role="group" aria-label="Estándar de conversión de datos 4G">
+                                    <button type="button" id="btn-std-bin-4g" class="std-btn active" data-mode="bin">
+                                        Binario IEC (1024)
+                                    </button>
+                                    <button type="button" id="btn-std-dec-4g" class="std-btn" data-mode="dec">
+                                        Decimal SI (1000)
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="inputs-card">
+                                <div class="step-header">
+                                    <span class="step-label">2. Consumo acumulado (B / MB / GB)</span>
+                                    <div class="actions-inline">
+                                        <button type="button" id="btn-paste-4g" class="btn-paste" title="Pegar cifra en Bytes desde el portapapeles">
+                                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                                                <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path>
+                                                <rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect>
+                                            </svg>
+                                            <span id="btn-paste-label-4g">Pegar Bytes</span>
+                                        </button>
+                                        <button type="button" id="btn-clear-4g" class="btn-clear" title="Reiniciar valores a cero">
+                                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                                                <path d="M3 6h18"></path>
+                                                <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"></path>
+                                                <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"></path>
+                                            </svg>
+                                            Limpiar / 0
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <div class="triple-input-row">
+                                    <div class="input-group">
+                                        <label for="input-bytes-4g">Bytes (B)</label>
+                                        <div class="input-wrapper">
+                                            <input type="text" inputmode="numeric" id="input-bytes-4g" class="num-input" value="48318382080" placeholder="0" autocomplete="off">
+                                            <span class="unit-suffix">B</span>
+                                        </div>
+                                    </div>
+
+                                    <div class="input-group unit-accent">
+                                        <label for="input-mb-4g">Megabytes (MB)</label>
+                                        <div class="input-wrapper">
+                                            <input type="text" inputmode="decimal" id="input-mb-4g" class="num-input" value="46080.00" placeholder="0.00" autocomplete="off">
+                                            <span class="unit-suffix">MB</span>
+                                        </div>
+                                    </div>
+
+                                    <div class="input-group">
+                                        <label for="input-gb-4g">Gigabytes (GB)</label>
+                                        <div class="input-wrapper">
+                                            <input type="text" inputmode="decimal" id="input-gb-4g" class="num-input" value="45.00" placeholder="0.00" autocomplete="off">
+                                            <span class="unit-suffix">GB</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="conversion-summary-bar">
+                                    <span style="color: var(--text-light); font-weight: 600;">Desglose exacto:</span>
+                                    <strong id="exact-equivalence-4g" style="color: var(--cnt-navy-deep); font-family: var(--font-mono); font-size: 0.76rem;">48,318,382,080 B = 46,080.00 MB = 45.00 GB</strong>
+                                </div>
+                            </div>
+
+                            <div>
+                                <div class="step-header">
+                                    <span class="step-label">3. Simulación interactiva (0 a 150 GB)</span>
+                                    <span id="slider-label-gb-4g" class="factor-tag">45.00 GB (46,080 MB)</span>
+                                </div>
+                                <input type="range" id="gb-slider-4g" class="range-slider" min="0" max="150" step="0.5" value="45.00" aria-label="Control deslizante de Gigabytes 4G">
+                                <div class="slider-ticks">
+                                    <span>0 GB</span>
+                                    <span>30 GB</span>
+                                    <span>55 GB</span>
+                                    <span>65 GB</span>
+                                    <span>100 GB</span>
+                                    <span>150 GB</span>
+                                </div>
+                            </div>
+
+                            <div>
+                                <span class="step-label">4. Umbrales oficiales 4G (Clic para simular)</span>
+                                <div class="presets-wrap" id="presets-container-4g"></div>
+                            </div>
+                        </div>
+
+                        <!-- COLUMNA DERECHA: DIAGNÓSTICO SIMULTÁNEO 4G -->
+                        <div class="diagnostic-grid">
+                            <!-- TARJETA 4G ULTRA NAVEGACIÓN -->
+                            <article class="diag-card" aria-labelledby="card-title-4g-ultra">
+                                <div>
+                                    <div class="diag-card-top">
+                                        <span id="card-title-4g-ultra" class="plan-pill">4G Ultra Navegación · $25,99 + imp</span>
+                                        <span id="badge-4g-ultra" class="status-badge tier-blue">
+                                            <span class="status-dot"></span>
+                                            <span id="badge-text-4g-ultra">Reducción Nivel 1</span>
+                                        </span>
+                                    </div>
+
+                                    <div class="eval-consumption" style="margin-top: 0.75rem;">
+                                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                            <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
+                                            <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path>
+                                            <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path>
+                                        </svg>
+                                        <span id="eval-text-4g-ultra">46,080.00 MB · 45.00 GB</span>
+                                    </div>
+
+                                    <div class="speed-block" style="margin-top: 0.65rem;">
+                                        <div class="speed-caption">Velocidad vigente (Bajada / Subida)</div>
+                                        <div id="speed-val-4g-ultra" class="speed-value">Hasta 10Mbps / 5Mbps</div>
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <div class="progress-section">
+                                        <div class="progress-labels">
+                                            <span id="prog-label-4g-ultra">Avance hacia 66,560 MB</span>
+                                            <span id="prog-pct-4g-ultra">43%</span>
+                                        </div>
+                                        <div class="progress-track">
+                                            <div id="prog-fill-4g-ultra" class="progress-fill fill-blue" style="width: 43%;"></div>
+                                        </div>
+                                    </div>
+
+                                    <div class="range-footer" style="margin-top: 0.65rem;">
+                                        <span id="range-text-4g-ultra" class="range-active-text">Rango: De 30721 MB hasta 66560 MB</span>
+                                        <span id="rem-text-4g-ultra" class="remaining-text">Faltan 20,480 MB (20.00 GB)</span>
+                                    </div>
+
+                                    <button type="button" id="copy-btn-4g-ultra" class="btn-copy-crm" style="margin-top: 0.75rem;">
+                                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                                        </svg>
+                                        <span>Copiar Speech CRM (4G Ultra $25,99)</span>
+                                    </button>
+                                </div>
+                            </article>
+
+                            <!-- TARJETA 4G ILIMITADO -->
+                            <article class="diag-card" aria-labelledby="card-title-4g-ilim">
+                                <div>
+                                    <div class="diag-card-top">
+                                        <span id="card-title-4g-ilim" class="plan-pill">4G Ilimitado · $38 + imp</span>
+                                        <span id="badge-4g-ilim" class="status-badge tier-green">
+                                            <span class="status-dot"></span>
+                                            <span id="badge-text-4g-ilim">Velocidad Máxima</span>
+                                        </span>
+                                    </div>
+
+                                    <div class="eval-consumption" style="margin-top: 0.75rem;">
+                                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                            <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
+                                            <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path>
+                                            <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path>
+                                        </svg>
+                                        <span id="eval-text-4g-ilim">45.00 GB · 46,080 MB</span>
+                                    </div>
+
+                                    <div class="speed-block" style="margin-top: 0.65rem;">
+                                        <div class="speed-caption">Velocidad vigente (Bajada / Subida)</div>
+                                        <div id="speed-val-4g-ilim" class="speed-value">Hasta 80Mbps / 20 Mbps</div>
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <div class="progress-section">
+                                        <div class="progress-labels">
+                                            <span id="prog-label-4g-ilim">Avance hacia 55 GB</span>
+                                            <span id="prog-pct-4g-ilim">82%</span>
+                                        </div>
+                                        <div class="progress-track">
+                                            <div id="prog-fill-4g-ilim" class="progress-fill fill-green" style="width: 82%;"></div>
+                                        </div>
+                                    </div>
+
+                                    <div class="range-footer" style="margin-top: 0.65rem;">
+                                        <span id="range-text-4g-ilim" class="range-active-text">Rango: Hasta 55GB</span>
+                                        <span id="rem-text-4g-ilim" class="remaining-text">Faltan 10.00 GB (10,240 MB)</span>
+                                    </div>
+
+                                    <button type="button" id="copy-btn-4g-ilim" class="btn-copy-crm" style="margin-top: 0.75rem;">
+                                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                                        </svg>
+                                        <span>Copiar Speech CRM (4G Ilimitado $38)</span>
+                                    </button>
+                                </div>
+                            </article>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- FICHAS COMERCIALES Y TABLAS OFICIALES 4G -->
+            <section class="panel" aria-labelledby="tables-heading-4g">
+                <div class="panel-header">
+                    <div class="panel-title-wrap">
+                        <div class="icon-box" aria-hidden="true">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                                <line x1="3" y1="9" x2="21" y2="9"></line>
+                                <line x1="3" y1="15" x2="21" y2="15"></line>
+                                <line x1="12" y1="9" x2="12" y2="21"></line>
+                            </svg>
+                        </div>
+                        <div>
+                            <h2 id="tables-heading-4g" class="panel-title">PLANES MÓVIL 4G SATPOWER — Beneficios y Controles de Velocidad</h2>
+                            <p class="panel-subtitle">La fila resaltada en amarillo indica el rango vigente. Haz clic en cualquier fila para simular ese tramo.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="panel-body">
+                    <div class="tables-grid">
+                        <!-- PLAN MÓVIL 4G ULTRA NAVEGACIÓN SATPOWER -->
+                        <div class="plan-ref-box">
+                            <div class="plan-dotted-header">
+                                <h3>PLAN MÓVIL 4G ULTRA NAVEGACIÓN SATPOWER</h3>
+                                <ul>
+                                    <li>Navegación ilimitada sujeta a controles de velocidad por rango en MB.</li>
+                                </ul>
+                                <div class="commercial-grid">
+                                    <div class="comm-item">
+                                        <div class="comm-label">Tarifa Normal</div>
+                                        <div class="comm-val">$25,99 + imp</div>
+                                    </div>
+                                    <div class="comm-item">
+                                        <div class="comm-label">Minutos</div>
+                                        <div class="comm-val">100 min toda operadora</div>
+                                    </div>
+                                    <div class="comm-item">
+                                        <div class="comm-label">Toda Navegación</div>
+                                        <div class="comm-val">ILIMITADO</div>
+                                    </div>
+                                    <div class="comm-item">
+                                        <div class="comm-label">Minutos LDI</div>
+                                        <div class="comm-val">50 todo destino</div>
+                                    </div>
+                                    <div class="comm-item">
+                                        <div class="comm-label">SMS</div>
+                                        <div class="comm-val">50 SMS</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="table-wrap">
+                                <table class="cnt-table" aria-label="Tabla de velocidad Plan Móvil 4G Ultra Navegación Satpower">
+                                    <thead>
+                                        <tr>
+                                            <th>VELOCIDAD</th>
+                                            <th>RANGO</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="tbody-4g-ultra"></tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- PLAN MÓVIL 4G ILIMITADO SATPOWER -->
+                        <div class="plan-ref-box">
+                            <div class="plan-dotted-header">
+                                <h3>PLAN MÓVIL 4G ILIMITADO SATPOWER</h3>
+                                <ul>
+                                    <li>Navegación ilimitada sujeta a controles de velocidad por rango en GB.</li>
+                                </ul>
+                                <div class="commercial-grid">
+                                    <div class="comm-item">
+                                        <div class="comm-label">Precio Normal</div>
+                                        <div class="comm-val">$38 + imp</div>
+                                    </div>
+                                    <div class="comm-item">
+                                        <div class="comm-label">Minutos</div>
+                                        <div class="comm-val">Ilimitados operadoras nac.</div>
+                                    </div>
+                                    <div class="comm-item">
+                                        <div class="comm-label">Toda Navegación</div>
+                                        <div class="comm-val">ILIMITADO</div>
+                                    </div>
+                                    <div class="comm-item">
+                                        <div class="comm-label">Minutos LDI</div>
+                                        <div class="comm-val">100</div>
+                                    </div>
+                                    <div class="comm-item">
+                                        <div class="comm-label">SMS</div>
+                                        <div class="comm-val">1.500 SMS</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="table-wrap">
+                                <table class="cnt-table" aria-label="Tabla de velocidad nueva Plan Móvil 4G Ilimitado Satpower">
+                                    <thead>
+                                        <tr>
+                                            <th>VELOCIDAD NUEVA</th>
+                                            <th>RANGO</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="tbody-4g-ilim"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- ==================================================================
+             PESTAÑA 3: PLAN MÓVIL 5G SATPOWER ($26,99 Y $38,99)
+             ================================================================== -->
+        <div id="view-5g-sat" class="tab-view">
+            <section class="panel" aria-labelledby="sim-heading-5g-sat">
+                <div class="panel-header">
+                    <div class="panel-title-wrap">
+                        <div class="icon-box" aria-hidden="true">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="17 1 21 5 17 9"></polyline>
+                                <path d="M3 11V9a4 4 0 0 1 4-4h14"></path>
+                                <polyline points="7 23 3 19 7 15"></polyline>
+                                <path d="M21 13v2a4 4 0 0 1-4 4H3"></path>
+                            </svg>
+                        </div>
+                        <div>
+                            <h2 id="sim-heading-5g-sat" class="panel-title">Convertidor Triple Bytes (B) ↔ Megabytes (MB) ↔ Gigabytes (GB) — 5G Satpower</h2>
+                            <p class="panel-subtitle">Ingresa o pega el consumo de Omnicanal CRM en Bytes, MB o GB para evaluar Plan de $26,99 y Plan de $38,99</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="panel-body">
+                    <div class="simulator-grid">
+
+                        <!-- COLUMNA IZQUIERDA: CONVERTIDOR 5G SATPOWER -->
+                        <div class="converter-box">
+                            <div>
+                                <div class="step-header">
+                                    <span class="step-label">1. Estándar de conversión</span>
+                                    <span id="factor-badge-5g-sat" class="factor-tag">1 GB = 1,073,741,824 B</span>
+                                </div>
+                                <div class="std-toggle-group" role="group" aria-label="Estándar de conversión de datos 5G Satpower">
+                                    <button type="button" id="btn-std-bin-5g-sat" class="std-btn active" data-mode="bin">
+                                        Binario IEC (1024)
+                                    </button>
+                                    <button type="button" id="btn-std-dec-5g-sat" class="std-btn" data-mode="dec">
+                                        Decimal SI (1000)
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="inputs-card">
+                                <div class="step-header">
+                                    <span class="step-label">2. Consumo acumulado (B / MB / GB)</span>
+                                    <div class="actions-inline">
+                                        <button type="button" id="btn-paste-5g-sat" class="btn-paste" title="Pegar cifra en Bytes desde el portapapeles">
+                                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                                                <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path>
+                                                <rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect>
+                                            </svg>
+                                            <span id="btn-paste-label-5g-sat">Pegar Bytes</span>
+                                        </button>
+                                        <button type="button" id="btn-clear-5g-sat" class="btn-clear" title="Reiniciar valores a cero">
+                                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                                                <path d="M3 6h18"></path>
+                                                <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"></path>
+                                                <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"></path>
+                                            </svg>
+                                            Limpiar / 0
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <div class="triple-input-row">
+                                    <div class="input-group">
+                                        <label for="input-bytes-5g-sat">Bytes (B)</label>
+                                        <div class="input-wrapper">
+                                            <input type="text" inputmode="numeric" id="input-bytes-5g-sat" class="num-input" value="59055800320" placeholder="0" autocomplete="off">
+                                            <span class="unit-suffix">B</span>
+                                        </div>
+                                    </div>
+
+                                    <div class="input-group">
+                                        <label for="input-mb-5g-sat">Megabytes (MB)</label>
+                                        <div class="input-wrapper">
+                                            <input type="text" inputmode="decimal" id="input-mb-5g-sat" class="num-input" value="56320.00" placeholder="0.00" autocomplete="off">
+                                            <span class="unit-suffix">MB</span>
+                                        </div>
+                                    </div>
+
+                                    <div class="input-group unit-accent">
+                                        <label for="input-gb-5g-sat">Gigabytes (GB)</label>
+                                        <div class="input-wrapper">
+                                            <input type="text" inputmode="decimal" id="input-gb-5g-sat" class="num-input" value="55.00" placeholder="0.00" autocomplete="off">
+                                            <span class="unit-suffix">GB</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="conversion-summary-bar">
+                                    <span style="color: var(--text-light); font-weight: 600;">Desglose exacto:</span>
+                                    <strong id="exact-equivalence-5g-sat" style="color: var(--cnt-navy-deep); font-family: var(--font-mono); font-size: 0.76rem;">59,055,800,320 B = 56,320.00 MB = 55.00 GB</strong>
+                                </div>
+                            </div>
+
+                            <div>
+                                <div class="step-header">
+                                    <span class="step-label">3. Simulación interactiva (0 a 180 GB)</span>
+                                    <span id="slider-label-gb-5g-sat" class="factor-tag">55.00 GB</span>
+                                </div>
+                                <input type="range" id="gb-slider-5g-sat" class="range-slider" min="0" max="180" step="0.5" value="55.00" aria-label="Control deslizante de Gigabytes 5G Satpower">
+                                <div class="slider-ticks">
+                                    <span>0 GB</span>
+                                    <span>50 GB</span>
+                                    <span>70 GB</span>
+                                    <span>100 GB</span>
+                                    <span>150 GB</span>
+                                    <span>180 GB</span>
+                                </div>
+                            </div>
+
+                            <div>
+                                <span class="step-label">4. Umbrales oficiales 5G Satpower (Clic para simular)</span>
+                                <div class="presets-wrap" id="presets-container-5g-sat"></div>
+                            </div>
+                        </div>
+
+                        <!-- COLUMNA DERECHA: DIAGNÓSTICO SIMULTÁNEO 5G SATPOWER -->
+                        <div class="diagnostic-grid">
+                            <!-- TARJETA PLAN $26,99 -->
+                            <article class="diag-card" aria-labelledby="card-title-26-sat">
+                                <div>
+                                    <div class="diag-card-top">
+                                        <span id="card-title-26-sat" class="plan-pill">Plan de $26,99</span>
+                                        <span id="badge-26-sat" class="status-badge tier-blue">
+                                            <span class="status-dot"></span>
+                                            <span id="badge-text-26-sat">Reducción Nivel 1</span>
+                                        </span>
+                                    </div>
+
+                                    <div class="eval-consumption" style="margin-top: 0.75rem;">
+                                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                            <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
+                                            <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path>
+                                            <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path>
+                                        </svg>
+                                        <span id="eval-text-26-sat">55.00 GB · 56,320 MB</span>
+                                    </div>
+
+                                    <div class="speed-block" style="margin-top: 0.65rem;">
+                                        <div class="speed-caption">Velocidad vigente (Bajada / Subida)</div>
+                                        <div id="speed-val-26-sat" class="speed-value">Hasta 150Mbps / 50Mbps</div>
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <div class="progress-section">
+                                        <div class="progress-labels">
+                                            <span id="prog-label-26-sat">Avance hacia 70 GB</span>
+                                            <span id="prog-pct-26-sat">25%</span>
+                                        </div>
+                                        <div class="progress-track">
+                                            <div id="prog-fill-26-sat" class="progress-fill fill-blue" style="width: 25%;"></div>
+                                        </div>
+                                    </div>
+
+                                    <div class="range-footer" style="margin-top: 0.65rem;">
+                                        <span id="range-text-26-sat" class="range-active-text">Rango: De 50GB hasta 70GB</span>
+                                        <span id="rem-text-26-sat" class="remaining-text">Faltan 15.00 GB</span>
+                                    </div>
+
+                                    <button type="button" id="copy-btn-26-sat" class="btn-copy-crm" style="margin-top: 0.75rem;">
+                                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                                        </svg>
+                                        <span>Copiar Speech CRM ($26,99)</span>
+                                    </button>
+                                </div>
+                            </article>
+
+                            <!-- TARJETA PLAN $38,99 (5G SATPOWER) -->
+                            <article class="diag-card" aria-labelledby="card-title-38-sat">
+                                <div>
+                                    <div class="diag-card-top">
+                                        <span id="card-title-38-sat" class="plan-pill">Plan de $38,99</span>
+                                        <span id="badge-38-sat" class="status-badge tier-green">
+                                            <span class="status-dot"></span>
+                                            <span id="badge-text-38-sat">Velocidad Máxima</span>
+                                        </span>
+                                    </div>
+
+                                    <div class="eval-consumption" style="margin-top: 0.75rem;">
+                                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                            <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
+                                            <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path>
+                                            <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path>
+                                        </svg>
+                                        <span id="eval-text-38-sat">55.00 GB · 56,320 MB</span>
+                                    </div>
+
+                                    <div class="speed-block" style="margin-top: 0.65rem;">
+                                        <div class="speed-caption">Velocidad vigente (Bajada / Subida)</div>
+                                        <div id="speed-val-38-sat" class="speed-value">2Gbps / 1Gbps</div>
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <div class="progress-section">
+                                        <div class="progress-labels">
+                                            <span id="prog-label-38-sat">Avance hacia 70 GB</span>
+                                            <span id="prog-pct-38-sat">79%</span>
+                                        </div>
+                                        <div class="progress-track">
+                                            <div id="prog-fill-38-sat" class="progress-fill fill-green" style="width: 79%;"></div>
+                                        </div>
+                                    </div>
+
+                                    <div class="range-footer" style="margin-top: 0.65rem;">
+                                        <span id="range-text-38-sat" class="range-active-text">Rango: Hasta 70GB</span>
+                                        <span id="rem-text-38-sat" class="remaining-text">Faltan 15.00 GB</span>
+                                    </div>
+
+                                    <button type="button" id="copy-btn-38-sat" class="btn-copy-crm" style="margin-top: 0.75rem;">
+                                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                                        </svg>
+                                        <span>Copiar Speech CRM ($38,99)</span>
+                                    </button>
+                                </div>
+                            </article>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TABLAS OFICIALES 5G SATPOWER -->
+            <section class="panel" aria-labelledby="tables-heading-5g-sat">
+                <div class="panel-header">
+                    <div class="panel-title-wrap">
+                        <div class="icon-box" aria-hidden="true">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                                <line x1="3" y1="9" x2="21" y2="9"></line>
+                                <line x1="3" y1="15" x2="21" y2="15"></line>
+                                <line x1="12" y1="9" x2="12" y2="21"></line>
+                            </svg>
+                        </div>
+                        <div>
+                            <h2 id="tables-heading-5g-sat" class="panel-title">PLAN MÓVIL 5G SATPOWER — GIGAS ILIMITADAS</h2>
+                            <p class="panel-subtitle">La fila resaltada en amarillo indica el rango vigente. Haz clic en cualquier fila para simular ese tramo.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="panel-body">
+                    <div class="tables-grid">
+                        <div class="plan-ref-box">
+                            <div class="plan-dotted-header">
+                                <h3>Plan de $26,99:</h3>
+                                <ul>
+                                    <li>Incluye gigas ilimitadas para uso en toda navegación.</li>
+                                    <li>Aplica los siguientes controles de velocidad:</li>
+                                </ul>
+                            </div>
+                            <div class="table-wrap">
+                                <table class="cnt-table" aria-label="Tabla de velocidad Plan de 26,99 dólares 5G Satpower">
+                                    <thead>
+                                        <tr>
+                                            <th>VELOCIDAD</th>
+                                            <th>RANGO</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="tbody-26-sat"></tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div class="plan-ref-box">
+                            <div class="plan-dotted-header">
+                                <h3>Plan de $38,99:</h3>
+                                <ul>
+                                    <li>Incluye gigas ilimitadas para uso en toda navegación.</li>
+                                    <li>Aplica los siguientes controles de velocidad:</li>
+                                </ul>
+                            </div>
+                            <div class="table-wrap">
+                                <table class="cnt-table" aria-label="Tabla de velocidad Plan de 38,99 dólares 5G Satpower">
+                                    <thead>
+                                        <tr>
+                                            <th>VELOCIDAD</th>
+                                            <th>RANGO</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="tbody-38-sat"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- ==================================================================
+             POLÍTICAS Y CONDICIONES OFICIALES
+             ================================================================== -->
+        <section class="policies-panel" aria-labelledby="policies-heading">
+            <div class="policies-title">
+                <h2 id="policies-heading" class="policies-title-left">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <line x1="12" y1="16" x2="12" y2="12"></line>
+                        <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                    </svg>
+                    Políticas y Condiciones del Servicio
+                </h2>
+                <button type="button" id="copy-policies-btn" class="btn-paste">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                        <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                    </svg>
+                    <span>Copiar políticas</span>
+                </button>
+            </div>
+            <ul class="policies-list">
+                <li>La velocidad de transmisión y/o recepción de datos está sujeta a zona geográfica y cobertura.</li>
+                <li>El plan restringe uso indebido del servicio que ocasione congestión en la red y afecte el desempeño del servicio. El usuario deberá probar si el uso de datos corresponde a un uso normal más no comercial.</li>
+                <li>Verifica siempre el consumo acumulado en Bytes, MB y GB directamente en Omnicanal CRM antes de confirmar el tramo de velocidad vigente al cliente.</li>
+            </ul>
+        </section>
+
+        <footer class="app-footer">
+            CNT EP Ecuador · Planes Móviles 5G Servidor Público, 4G Satpower y 5G Satpower · Herramienta de soporte para asesores de atención al cliente
+        </footer>
+
+    </main>
+
+    <!-- Respaldo oculto para copiado universal en iframes/sandboxes -->
+    <textarea id="clipboard-fallback" aria-hidden="true" tabindex="-1" style="position: fixed; left: -9999px; top: 0; opacity: 0;"></textarea>
+
+    <script>
+        (function () {
+            'use strict';
+
+            /* ======================================================================
+               1. DEFINICIÓN DE PLANES Y UMBRALES OFICIALES
+               ====================================================================== */
+            const PLANS_5G = {
+                '24.99': {
+                    name: 'Plan Móvil 5G Servidor Público Satpower',
+                    priceLabel: '$24,99',
+                    tiers: [
+                        { index: 0, min: 0, max: 50, sampleGB: 25, speed: '2Gbps / 1Gbps', rangeText: 'Hasta 50GB', badgeLabel: 'Velocidad Máxima', tierClass: 'tier-green', fillClass: 'fill-green' },
+                        { index: 1, min: 50, max: 70, sampleGB: 60, speed: 'Hasta 150Mbps / 50Mbps', rangeText: 'De 50GB hasta 70GB', badgeLabel: 'Reducción Nivel 1', tierClass: 'tier-blue', fillClass: 'fill-blue' },
+                        { index: 2, min: 70, max: 100, sampleGB: 85, speed: 'Hasta 10Mbps / 5Mbps', rangeText: 'De 70GB a 100GB', badgeLabel: 'Reducción Nivel 2', tierClass: 'tier-amber', fillClass: 'fill-amber' },
+                        { index: 3, min: 100, max: Infinity, sampleGB: 120, speed: 'Hasta 256 Kbps / 64Kbps', rangeText: '100GB en adelante', badgeLabel: 'Velocidad Base', tierClass: 'tier-red', fillClass: 'fill-red' }
+                    ]
+                },
+                '38.99': {
+                    name: 'Plan Móvil 5G Servidor Público Satpower',
+                    priceLabel: '$38,99',
+                    tiers: [
+                        { index: 0, min: 0, max: 70, sampleGB: 35, speed: '2Gbps / 1Gbps', rangeText: 'Hasta 70GB', badgeLabel: 'Velocidad Máxima', tierClass: 'tier-green', fillClass: 'fill-green' },
+                        { index: 1, min: 70, max: 100, sampleGB: 85, speed: 'Hasta 150Mbps / 50Mbps', rangeText: 'De 70GB hasta 100GB', badgeLabel: 'Reducción Nivel 1', tierClass: 'tier-blue', fillClass: 'fill-blue' },
+                        { index: 2, min: 100, max: 150, sampleGB: 125, speed: 'Hasta 10Mbps / 5Mbps', rangeText: 'De 100GB a 150GB', badgeLabel: 'Reducción Nivel 2', tierClass: 'tier-amber', fillClass: 'fill-amber' },
+                        { index: 3, min: 150, max: Infinity, sampleGB: 165, speed: 'Hasta 256 Kbps / 64Kbps', rangeText: '150GB en adelante', badgeLabel: 'Velocidad Base', tierClass: 'tier-red', fillClass: 'fill-red' }
+                    ]
+                }
+            };
+
+            const PLANS_5G_SAT = {
+                '26.99': {
+                    name: 'Plan Móvil 5G Satpower',
+                    priceLabel: '$26,99',
+                    tiers: [
+                        { index: 0, min: 0, max: 50, sampleGB: 25, speed: '2Gbps / 1Gbps', rangeText: 'Hasta 50GB', badgeLabel: 'Velocidad Máxima', tierClass: 'tier-green', fillClass: 'fill-green' },
+                        { index: 1, min: 50, max: 70, sampleGB: 60, speed: 'Hasta 150Mbps / 50Mbps', rangeText: 'De 50GB hasta 70GB', badgeLabel: 'Reducción Nivel 1', tierClass: 'tier-blue', fillClass: 'fill-blue' },
+                        { index: 2, min: 70, max: 100, sampleGB: 85, speed: 'Hasta 10Mbps / 5Mbps', rangeText: 'De 70GB a 100GB', badgeLabel: 'Reducción Nivel 2', tierClass: 'tier-amber', fillClass: 'fill-amber' },
+                        { index: 3, min: 100, max: Infinity, sampleGB: 120, speed: 'Hasta 256 Kbps / 64Kbps', rangeText: '100GB en adelante', badgeLabel: 'Velocidad Base', tierClass: 'tier-red', fillClass: 'fill-red' }
+                    ]
+                },
+                '38.99': {
+                    name: 'Plan Móvil 5G Satpower',
+                    priceLabel: '$38,99',
+                    tiers: [
+                        { index: 0, min: 0, max: 70, sampleGB: 35, speed: '2Gbps / 1Gbps', rangeText: 'Hasta 70GB', badgeLabel: 'Velocidad Máxima', tierClass: 'tier-green', fillClass: 'fill-green' },
+                        { index: 1, min: 70, max: 100, sampleGB: 85, speed: 'Hasta 150Mbps / 50Mbps', rangeText: 'De 70GB hasta 100GB', badgeLabel: 'Reducción Nivel 1', tierClass: 'tier-blue', fillClass: 'fill-blue' },
+                        { index: 2, min: 100, max: 150, sampleGB: 125, speed: 'Hasta 10Mbps / 5Mbps', rangeText: 'De 100GB a 150GB', badgeLabel: 'Reducción Nivel 2', tierClass: 'tier-amber', fillClass: 'fill-amber' },
+                        { index: 3, min: 150, max: Infinity, sampleGB: 165, speed: 'Hasta 256 Kbps / 64Kbps', rangeText: '150GB en adelante', badgeLabel: 'Velocidad Base', tierClass: 'tier-red', fillClass: 'fill-red' }
+                    ]
+                }
+            };
+
+            const PLANS_4G = {
+                'ultra': {
+                    name: 'Plan Móvil 4G Ultra Navegación Satpower',
+                    priceLabel: '$25,99 + imp',
+                    tiers: [
+                        { index: 0, minMB: 0, maxMB: 30720, sampleMB: 15360, speed: 'Hasta 80Mbps / 20 Mbps', rangeText: 'Hasta 30720 MB', rangeSub: '(30 GB)', badgeLabel: 'Velocidad Máxima', tierClass: 'tier-green', fillClass: 'fill-green' },
+                        { index: 1, minMB: 30720, maxMB: 66560, sampleMB: 46080, speed: 'Hasta 10Mbps / 5Mbps', rangeText: 'De 30721 MB hasta 66560 MB', rangeSub: '(30.01 GB a 65 GB)', badgeLabel: 'Reducción Nivel 1', tierClass: 'tier-blue', fillClass: 'fill-blue' },
+                        { index: 2, minMB: 66560, maxMB: 102400, sampleMB: 81920, speed: 'Hasta 2Mbps / 1Mbps', rangeText: 'De 66561 MB hasta 102400 MB', rangeSub: '(65.01 GB a 100 GB)', badgeLabel: 'Reducción Nivel 2', tierClass: 'tier-amber', fillClass: 'fill-amber' },
+                        { index: 3, minMB: 102400, maxMB: Infinity, sampleMB: 112640, speed: 'Hasta 256kbps / 64kbps', rangeText: 'De 102401 MB en adelante', rangeSub: '(>100 GB)', badgeLabel: 'Velocidad Base', tierClass: 'tier-red', fillClass: 'fill-red' }
+                    ]
+                },
+                'ilim': {
+                    name: 'Plan Móvil 4G Ilimitado Satpower',
+                    priceLabel: '$38 + imp',
+                    tiers: [
+                        { index: 0, minGB: 0, maxGB: 55, sampleGB: 30, speed: 'Hasta 80Mbps / 20 Mbps', rangeText: 'Hasta 55GB', rangeSub: '(56,320 MB)', badgeLabel: 'Velocidad Máxima', tierClass: 'tier-green', fillClass: 'fill-green' },
+                        { index: 1, minGB: 55, maxGB: 100, sampleGB: 75, speed: 'Hasta 20Mbps / 10Mbps', rangeText: 'De 55GB hasta 100GB', rangeSub: '(56,320 MB a 102,400 MB)', badgeLabel: 'Reducción Nivel 1', tierClass: 'tier-blue', fillClass: 'fill-blue' },
+                        { index: 2, minGB: 100, maxGB: Infinity, sampleGB: 120, speed: 'Hasta 3Mbps / 1 Mbps', rangeText: 'De 100GB en adelante', rangeSub: '(>102,400 MB)', badgeLabel: 'Velocidad Base', tierClass: 'tier-amber', fillClass: 'fill-amber' }
+                    ]
+                }
+            };
+
+            const STANDARDS = {
+                bin: {
+                    bytesPerGB: 1073741824, // 1024^3
+                    bytesPerMB: 1048576,    // 1024^2
+                    mbPerGB: 1024,
+                    badge5G: '1 GB = 1,073,741,824 B',
+                    badge4G: '1 GB = 1,024 MB',
+                    presets5G_GB: [0, 50, 70, 100, 150],
+                    presets4G: [
+                        { label: '0 MB', sub: '0 GB', mb: 0 },
+                        { label: '30,720 MB', sub: '30 GB', mb: 30720 },
+                        { label: '56,320 MB', sub: '55 GB', mb: 56320 },
+                        { label: '66,560 MB', sub: '65 GB', mb: 66560 },
+                        { label: '102,400 MB', sub: '100 GB', mb: 102400 }
+                    ]
+                },
+                dec: {
+                    bytesPerGB: 1000000000, // 1000^3
+                    bytesPerMB: 1000000,    // 1000^2
+                    mbPerGB: 1000,
+                    badge5G: '1 GB = 1,000,000,000 B',
+                    badge4G: '1 GB = 1,000 MB',
+                    presets5G_GB: [0, 50, 70, 100, 150],
+                    presets4G: [
+                        { label: '0 MB', sub: '0 GB', mb: 0 },
+                        { label: '30,720 MB', sub: '30.72 GB', mb: 30720 },
+                        { label: '55,000 MB', sub: '55 GB', mb: 55000 },
+                        { label: '66,560 MB', sub: '66.56 GB', mb: 66560 },
+                        { label: '102,400 MB', sub: '102.40 GB', mb: 102400 }
+                    ]
+                }
+            };
+
+            /* ======================================================================
+               2. NAVEGACIÓN SUPERIOR POR PESTAÑAS
+               ====================================================================== */
+            const tabBtn5G = document.getElementById('tab-btn-5g');
+            const tabBtn4G = document.getElementById('tab-btn-4g');
+            const tabBtn5GSat = document.getElementById('tab-btn-5g-sat');
+            const view5G = document.getElementById('view-5g');
+            const view4G = document.getElementById('view-4g');
+            const view5GSat = document.getElementById('view-5g-sat');
+            const headerTechBadge = document.getElementById('header-tech-badge');
+            const headerMainTitle = document.getElementById('header-main-title');
+
+            function switchCategoryTab(tab) {
+                tabBtn5G.classList.remove('active');
+                tabBtn4G.classList.remove('active');
+                tabBtn5GSat.classList.remove('active');
+                view5G.classList.remove('active');
+                view4G.classList.remove('active');
+                view5GSat.classList.remove('active');
+
+                if (tab === '5g') {
+                    tabBtn5G.classList.add('active');
+                    view5G.classList.add('active');
+                    headerTechBadge.textContent = 'RED 5G';
+                    headerMainTitle.textContent = 'PLAN MÓVIL 5G SERVIDOR PÚBLICO SATPOWER';
+                } else if (tab === '4g') {
+                    tabBtn4G.classList.add('active');
+                    view4G.classList.add('active');
+                    headerTechBadge.textContent = 'RED 4G';
+                    headerMainTitle.textContent = 'PLANES MÓVIL 4G SATPOWER';
+                } else {
+                    tabBtn5GSat.classList.add('active');
+                    view5GSat.classList.add('active');
+                    headerTechBadge.textContent = 'RED 5G';
+                    headerMainTitle.textContent = 'PLAN MÓVIL 5G SATPOWER — GIGAS ILIMITADAS';
+                }
+            }
+
+            tabBtn5G.addEventListener('click', () => switchCategoryTab('5g'));
+            tabBtn4G.addEventListener('click', () => switchCategoryTab('4g'));
+            tabBtn5GSat.addEventListener('click', () => switchCategoryTab('5g-sat'));
+
+            /* ======================================================================
+               3. PARSEO LIBRE SIN BLOQUEO DE ESCRITURA Y FORMATEO
+               ====================================================================== */
+            function parseFlexibleNumber(rawStr, isIntegerBytes) {
+                if (typeof rawStr !== 'string') return 0;
+                let cleaned = rawStr.trim().replace(/[^\d.,]/g, '');
+                if (!cleaned) return 0;
+
+                if (isIntegerBytes) {
+                    if ((cleaned.match(/,/g) || []).length > 1 || /,\d{3}$/.test(cleaned)) {
+                        cleaned = cleaned.replace(/,/g, '');
+                    } else {
+                        cleaned = cleaned.replace(/,/g, '.');
+                    }
+                    if ((cleaned.match(/\./g) || []).length > 1) {
+                        cleaned = cleaned.replace(/\./g, '');
+                    }
+                } else {
+                    if ((cleaned.match(/,/g) || []).length > 1 || /,\d{3}$/.test(cleaned)) {
+                        cleaned = cleaned.replace(/,/g, '');
+                    } else {
+                        cleaned = cleaned.replace(/,/g, '.');
+                    }
+                }
+
+                const parsed = parseFloat(cleaned);
+                if (!Number.isFinite(parsed) || parsed < 0) return 0;
+                return parsed;
+            }
+
+            function formatNumber(val, decimals) {
+                return val.toLocaleString('en-US', {
+                    minimumFractionDigits: decimals,
+                    maximumFractionDigits: decimals
+                });
+            }
+
+            function updateSliderGradient(sliderEl, val) {
+                const max = parseFloat(sliderEl.max) || 100;
+                const pct = Math.min(100, Math.max(0, (val / max) * 100));
+                sliderEl.style.background = `linear-gradient(to right, #00A3E0 0%, #00A3E0 ${pct}%, #CBD5E1 ${pct}%, #CBD5E1 100%)`;
+            }
+
+            /* ======================================================================
+               4. MÓDULO PESTAÑA 1: PLANES 5G SERVIDOR PÚBLICO
+               ====================================================================== */
+            let mode5G = 'bin';
+            let bytes5G = 55 * STANDARDS.bin.bytesPerGB;
+            let mb5G = 55 * STANDARDS.bin.mbPerGB;
+            let gb5G = 55;
+
+            const inputBytes5G = document.getElementById('input-bytes-5g');
+            const inputMB5G = document.getElementById('input-mb-5g');
+            const inputGB5G = document.getElementById('input-gb-5g');
+            const slider5G = document.getElementById('gb-slider-5g');
+            const factorBadge5G = document.getElementById('factor-badge-5g');
+            const exactEq5G = document.getElementById('exact-equivalence-5g');
+            const sliderLabel5G = document.getElementById('slider-label-gb-5g');
+            const presetsContainer5G = document.getElementById('presets-container-5g');
+
+            function resolveTier5G(planKey, gbValue) {
+                const tiers = PLANS_5G[planKey].tiers;
+                for (let i = 0; i < tiers.length; i++) {
+                    if (gbValue <= tiers[i].max) return tiers[i];
+                }
+                return tiers[tiers.length - 1];
+            }
+
+            function renderPresets5G() {
+                const std = STANDARDS[mode5G];
+                presetsContainer5G.innerHTML = '';
+                std.presets5G_GB.forEach((gb) => {
+                    const bytesVal = Math.round(gb * std.bytesPerGB);
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = 'preset-btn';
+                    btn.setAttribute('data-gb', String(gb));
+                    btn.innerHTML = `${gb} GB <span>(${formatNumber(bytesVal, 0)} B)</span>`;
+                    presetsContainer5G.appendChild(btn);
+                });
+            }
+
+            function renderCard5G(suffix, planKey) {
+                const tier = resolveTier5G(planKey, gb5G);
+                const gbFmt = gb5G.toFixed(2);
+                const mbFmt = formatNumber(mb5G, 0);
+
+                const badgeEl = document.getElementById(`badge-${suffix}`);
+                const badgeTextEl = document.getElementById(`badge-text-${suffix}`);
+                const evalTextEl = document.getElementById(`eval-text-${suffix}`);
+                const speedValEl = document.getElementById(`speed-val-${suffix}`);
+                const progLabelEl = document.getElementById(`prog-label-${suffix}`);
+                const progPctEl = document.getElementById(`prog-pct-${suffix}`);
+                const progFillEl = document.getElementById(`prog-fill-${suffix}`);
+                const rangeTextEl = document.getElementById(`range-text-${suffix}`);
+                const remTextEl = document.getElementById(`rem-text-${suffix}`);
+
+                badgeEl.className = `status-badge ${tier.tierClass}`;
+                badgeTextEl.textContent = tier.badgeLabel;
+                evalTextEl.textContent = `${gbFmt} GB · ${mbFmt} MB`;
+                speedValEl.textContent = tier.speed;
+                rangeTextEl.textContent = `Rango: ${tier.rangeText}`;
+                progFillEl.className = `progress-fill ${tier.fillClass}`;
+
+                if (tier.max === Infinity) {
+                    progLabelEl.textContent = 'Tramo final ilimitado';
+                    progPctEl.textContent = '100%';
+                    progFillEl.style.width = '100%';
+                    remTextEl.textContent = 'Sin corte de datos';
+                    remTextEl.style.color = 'var(--text-muted)';
+                } else {
+                    const span = tier.max - tier.min;
+                    const consumed = Math.max(0, gb5G - tier.min);
+                    const pct = Math.min(100, Math.max(0, Math.round((consumed / span) * 100)));
+                    const rem = Math.max(0, tier.max - gb5G).toFixed(2);
+                    progLabelEl.textContent = `Avance hacia ${tier.max} GB`;
+                    progPctEl.textContent = `${pct}%`;
+                    progFillEl.style.width = `${pct}%`;
+                    remTextEl.textContent = `Faltan ${rem} GB`;
+                    remTextEl.style.color = 'var(--cnt-cyan-dark)';
+                }
+            }
+
+            function renderTable5G(tbodyId, planKey) {
+                const tbody = document.getElementById(tbodyId);
+                const activeTier = resolveTier5G(planKey, gb5G);
+                tbody.innerHTML = '';
+
+                PLANS_5G[planKey].tiers.forEach((tier) => {
+                    const isActive = tier.index === activeTier.index;
+                    const tr = document.createElement('tr');
+                    if (isActive) tr.className = 'row-active';
+                    tr.title = `Clic para simular ${tier.sampleGB} GB (${tier.rangeText})`;
+
+                    const tdSpeed = document.createElement('td');
+                    tdSpeed.textContent = tier.speed;
+
+                    const tdRange = document.createElement('td');
+                    tdRange.textContent = tier.rangeText;
+
+                    if (isActive) {
+                        const marker = document.createElement('span');
+                        marker.className = 'active-marker';
+                        marker.textContent = 'VIGENTE';
+                        tdRange.appendChild(marker);
+                    }
+
+                    tr.appendChild(tdSpeed);
+                    tr.appendChild(tdRange);
+                    tr.addEventListener('click', () => set5GFromGB(tier.sampleGB, true));
+                    tbody.appendChild(tr);
+                });
+            }
+
+            function refresh5G() {
+                const bytesFmt = formatNumber(Math.round(bytes5G), 0);
+                const mbFmt = formatNumber(mb5G, 2);
+                const gbFmt = gb5G.toFixed(2);
+
+                exactEq5G.textContent = `${bytesFmt} B = ${mbFmt} MB = ${gbFmt} GB`;
+                sliderLabel5G.textContent = `${gbFmt} GB`;
+
+                renderCard5G('24', '24.99');
+                renderCard5G('38', '38.99');
+                renderTable5G('tbody-24', '24.99');
+                renderTable5G('tbody-38', '38.99');
+                updateSliderGradient(slider5G, gb5G);
+            }
+
+            function set5GFromBytes(val, updateBytesField) {
+                const std = STANDARDS[mode5G];
+                bytes5G = Math.max(0, val);
+                mb5G = bytes5G / std.bytesPerMB;
+                gb5G = bytes5G / std.bytesPerGB;
+
+                if (updateBytesField) inputBytes5G.value = bytes5G === 0 ? '0' : String(Math.round(bytes5G));
+                inputMB5G.value = mb5G === 0 ? '0' : mb5G.toFixed(2);
+                inputGB5G.value = gb5G === 0 ? '0' : gb5G.toFixed(2);
+                slider5G.value = Math.min(180, gb5G);
+                refresh5G();
+            }
+
+            function set5GFromMB(val, updateMBField) {
+                const std = STANDARDS[mode5G];
+                mb5G = Math.max(0, val);
+                bytes5G = mb5G * std.bytesPerMB;
+                gb5G = mb5G / std.mbPerGB;
+
+                inputBytes5G.value = bytes5G === 0 ? '0' : String(Math.round(bytes5G));
+                if (updateMBField) inputMB5G.value = mb5G === 0 ? '0' : mb5G.toFixed(2);
+                inputGB5G.value = gb5G === 0 ? '0' : gb5G.toFixed(2);
+                slider5G.value = Math.min(180, gb5G);
+                refresh5G();
+            }
+
+            function set5GFromGB(val, updateGBField) {
+                const std = STANDARDS[mode5G];
+                gb5G = Math.max(0, val);
+                mb5G = gb5G * std.mbPerGB;
+                bytes5G = gb5G * std.bytesPerGB;
+
+                inputBytes5G.value = bytes5G === 0 ? '0' : String(Math.round(bytes5G));
+                inputMB5G.value = mb5G === 0 ? '0' : mb5G.toFixed(2);
+                if (updateGBField) inputGB5G.value = gb5G === 0 ? '0' : gb5G.toFixed(2);
+                slider5G.value = Math.min(180, gb5G);
+                refresh5G();
+            }
+
+            inputBytes5G.addEventListener('input', function () { set5GFromBytes(parseFlexibleNumber(this.value, true), false); });
+            inputMB5G.addEventListener('input', function () { set5GFromMB(parseFlexibleNumber(this.value, false), false); });
+            inputGB5G.addEventListener('input', function () { set5GFromGB(parseFlexibleNumber(this.value, false), false); });
+            slider5G.addEventListener('input', function () { set5GFromGB(parseFloat(this.value) || 0, true); });
+
+            document.getElementById('btn-std-bin-5g').addEventListener('click', function () {
+                mode5G = 'bin';
+                this.classList.add('active');
+                document.getElementById('btn-std-dec-5g').classList.remove('active');
+                factorBadge5G.textContent = STANDARDS.bin.badge5G;
+                renderPresets5G();
+                set5GFromBytes(bytes5G, false);
+            });
+
+            document.getElementById('btn-std-dec-5g').addEventListener('click', function () {
+                mode5G = 'dec';
+                this.classList.add('active');
+                document.getElementById('btn-std-bin-5g').classList.remove('active');
+                factorBadge5G.textContent = STANDARDS.dec.badge5G;
+                renderPresets5G();
+                set5GFromBytes(bytes5G, false);
+            });
+
+            document.getElementById('btn-clear-5g').addEventListener('click', () => {
+                set5GFromBytes(0, true);
+                inputBytes5G.focus();
+            });
+
+            presetsContainer5G.addEventListener('click', (e) => {
+                const btn = e.target.closest('.preset-btn');
+                if (btn) set5GFromGB(parseFloat(btn.getAttribute('data-gb')) || 0, true);
+            });
+
+            /* ======================================================================
+               4B. MÓDULO PESTAÑA 3: PLAN MÓVIL 5G SATPOWER ($26,99 Y $38,99)
+               ====================================================================== */
+            let mode5GSat = 'bin';
+            let bytes5GSat = 55 * STANDARDS.bin.bytesPerGB;
+            let mb5GSat = 55 * STANDARDS.bin.mbPerGB;
+            let gb5GSat = 55;
+
+            const inputBytes5GSat = document.getElementById('input-bytes-5g-sat');
+            const inputMB5GSat = document.getElementById('input-mb-5g-sat');
+            const inputGB5GSat = document.getElementById('input-gb-5g-sat');
+            const slider5GSat = document.getElementById('gb-slider-5g-sat');
+            const factorBadge5GSat = document.getElementById('factor-badge-5g-sat');
+            const exactEq5GSat = document.getElementById('exact-equivalence-5g-sat');
+            const sliderLabel5GSat = document.getElementById('slider-label-gb-5g-sat');
+            const presetsContainer5GSat = document.getElementById('presets-container-5g-sat');
+
+            function resolveTier5GSat(planKey, gbValue) {
+                const tiers = PLANS_5G_SAT[planKey].tiers;
+                for (let i = 0; i < tiers.length; i++) {
+                    if (gbValue <= tiers[i].max) return tiers[i];
+                }
+                return tiers[tiers.length - 1];
+            }
+
+            function renderPresets5GSat() {
+                const std = STANDARDS[mode5GSat];
+                presetsContainer5GSat.innerHTML = '';
+                std.presets5G_GB.forEach((gb) => {
+                    const bytesVal = Math.round(gb * std.bytesPerGB);
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = 'preset-btn';
+                    btn.setAttribute('data-gb', String(gb));
+                    btn.innerHTML = `${gb} GB <span>(${formatNumber(bytesVal, 0)} B)</span>`;
+                    presetsContainer5GSat.appendChild(btn);
+                });
+            }
+
+            function renderCard5GSat(suffix, planKey) {
+                const tier = resolveTier5GSat(planKey, gb5GSat);
+                const gbFmt = gb5GSat.toFixed(2);
+                const mbFmt = formatNumber(mb5GSat, 0);
+
+                const badgeEl = document.getElementById(`badge-${suffix}`);
+                const badgeTextEl = document.getElementById(`badge-text-${suffix}`);
+                const evalTextEl = document.getElementById(`eval-text-${suffix}`);
+                const speedValEl = document.getElementById(`speed-val-${suffix}`);
+                const progLabelEl = document.getElementById(`prog-label-${suffix}`);
+                const progPctEl = document.getElementById(`prog-pct-${suffix}`);
+                const progFillEl = document.getElementById(`prog-fill-${suffix}`);
+                const rangeTextEl = document.getElementById(`range-text-${suffix}`);
+                const remTextEl = document.getElementById(`rem-text-${suffix}`);
+
+                badgeEl.className = `status-badge ${tier.tierClass}`;
+                badgeTextEl.textContent = tier.badgeLabel;
+                evalTextEl.textContent = `${gbFmt} GB · ${mbFmt} MB`;
+                speedValEl.textContent = tier.speed;
+                rangeTextEl.textContent = `Rango: ${tier.rangeText}`;
+                progFillEl.className = `progress-fill ${tier.fillClass}`;
+
+                if (tier.max === Infinity) {
+                    progLabelEl.textContent = 'Tramo final ilimitado';
+                    progPctEl.textContent = '100%';
+                    progFillEl.style.width = '100%';
+                    remTextEl.textContent = 'Sin corte de datos';
+                    remTextEl.style.color = 'var(--text-muted)';
+                } else {
+                    const span = tier.max - tier.min;
+                    const consumed = Math.max(0, gb5GSat - tier.min);
+                    const pct = Math.min(100, Math.max(0, Math.round((consumed / span) * 100)));
+                    const rem = Math.max(0, tier.max - gb5GSat).toFixed(2);
+                    progLabelEl.textContent = `Avance hacia ${tier.max} GB`;
+                    progPctEl.textContent = `${pct}%`;
+                    progFillEl.style.width = `${pct}%`;
+                    remTextEl.textContent = `Faltan ${rem} GB`;
+                    remTextEl.style.color = 'var(--cnt-cyan-dark)';
+                }
+            }
+
+            function renderTable5GSat(tbodyId, planKey) {
+                const tbody = document.getElementById(tbodyId);
+                const activeTier = resolveTier5GSat(planKey, gb5GSat);
+                tbody.innerHTML = '';
+
+                PLANS_5G_SAT[planKey].tiers.forEach((tier) => {
+                    const isActive = tier.index === activeTier.index;
+                    const tr = document.createElement('tr');
+                    if (isActive) tr.className = 'row-active';
+                    tr.title = `Clic para simular ${tier.sampleGB} GB (${tier.rangeText})`;
+
+                    const tdSpeed = document.createElement('td');
+                    tdSpeed.textContent = tier.speed;
+
+                    const tdRange = document.createElement('td');
+                    tdRange.textContent = tier.rangeText;
+
+                    if (isActive) {
+                        const marker = document.createElement('span');
+                        marker.className = 'active-marker';
+                        marker.textContent = 'VIGENTE';
+                        tdRange.appendChild(marker);
+                    }
+
+                    tr.appendChild(tdSpeed);
+                    tr.appendChild(tdRange);
+                    tr.addEventListener('click', () => set5GSatFromGB(tier.sampleGB, true));
+                    tbody.appendChild(tr);
+                });
+            }
+
+            function refresh5GSat() {
+                const bytesFmt = formatNumber(Math.round(bytes5GSat), 0);
+                const mbFmt = formatNumber(mb5GSat, 2);
+                const gbFmt = gb5GSat.toFixed(2);
+
+                exactEq5GSat.textContent = `${bytesFmt} B = ${mbFmt} MB = ${gbFmt} GB`;
+                sliderLabel5GSat.textContent = `${gbFmt} GB`;
+
+                renderCard5GSat('26-sat', '26.99');
+                renderCard5GSat('38-sat', '38.99');
+                renderTable5GSat('tbody-26-sat', '26.99');
+                renderTable5GSat('tbody-38-sat', '38.99');
+                updateSliderGradient(slider5GSat, gb5GSat);
+            }
+
+            function set5GSatFromBytes(val, updateBytesField) {
+                const std = STANDARDS[mode5GSat];
+                bytes5GSat = Math.max(0, val);
+                mb5GSat = bytes5GSat / std.bytesPerMB;
+                gb5GSat = bytes5GSat / std.bytesPerGB;
+
+                if (updateBytesField) inputBytes5GSat.value = bytes5GSat === 0 ? '0' : String(Math.round(bytes5GSat));
+                inputMB5GSat.value = mb5GSat === 0 ? '0' : mb5GSat.toFixed(2);
+                inputGB5GSat.value = gb5GSat === 0 ? '0' : gb5GSat.toFixed(2);
+                slider5GSat.value = Math.min(180, gb5GSat);
+                refresh5GSat();
+            }
+
+            function set5GSatFromMB(val, updateMBField) {
+                const std = STANDARDS[mode5GSat];
+                mb5GSat = Math.max(0, val);
+                bytes5GSat = mb5GSat * std.bytesPerMB;
+                gb5GSat = mb5GSat / std.mbPerGB;
+
+                inputBytes5GSat.value = bytes5GSat === 0 ? '0' : String(Math.round(bytes5GSat));
+                if (updateMBField) inputMB5GSat.value = mb5GSat === 0 ? '0' : mb5GSat.toFixed(2);
+                inputGB5GSat.value = gb5GSat === 0 ? '0' : gb5GSat.toFixed(2);
+                slider5GSat.value = Math.min(180, gb5GSat);
+                refresh5GSat();
+            }
+
+            function set5GSatFromGB(val, updateGBField) {
+                const std = STANDARDS[mode5GSat];
+                gb5GSat = Math.max(0, val);
+                mb5GSat = gb5GSat * std.mbPerGB;
+                bytes5GSat = gb5GSat * std.bytesPerGB;
+
+                inputBytes5GSat.value = bytes5GSat === 0 ? '0' : String(Math.round(bytes5GSat));
+                inputMB5GSat.value = mb5GSat === 0 ? '0' : mb5GSat.toFixed(2);
+                if (updateGBField) inputGB5GSat.value = gb5GSat === 0 ? '0' : gb5GSat.toFixed(2);
+                slider5GSat.value = Math.min(180, gb5GSat);
+                refresh5GSat();
+            }
+
+            inputBytes5GSat.addEventListener('input', function () { set5GSatFromBytes(parseFlexibleNumber(this.value, true), false); });
+            inputMB5GSat.addEventListener('input', function () { set5GSatFromMB(parseFlexibleNumber(this.value, false), false); });
+            inputGB5GSat.addEventListener('input', function () { set5GSatFromGB(parseFlexibleNumber(this.value, false), false); });
+            slider5GSat.addEventListener('input', function () { set5GSatFromGB(parseFloat(this.value) || 0, true); });
+
+            document.getElementById('btn-std-bin-5g-sat').addEventListener('click', function () {
+                mode5GSat = 'bin';
+                this.classList.add('active');
+                document.getElementById('btn-std-dec-5g-sat').classList.remove('active');
+                factorBadge5GSat.textContent = STANDARDS.bin.badge5G;
+                renderPresets5GSat();
+                set5GSatFromBytes(bytes5GSat, false);
+            });
+
+            document.getElementById('btn-std-dec-5g-sat').addEventListener('click', function () {
+                mode5GSat = 'dec';
+                this.classList.add('active');
+                document.getElementById('btn-std-bin-5g-sat').classList.remove('active');
+                factorBadge5GSat.textContent = STANDARDS.dec.badge5G;
+                renderPresets5GSat();
+                set5GSatFromBytes(bytes5GSat, false);
+            });
+
+            document.getElementById('btn-clear-5g-sat').addEventListener('click', () => {
+                set5GSatFromBytes(0, true);
+                inputBytes5GSat.focus();
+            });
+
+            presetsContainer5GSat.addEventListener('click', (e) => {
+                const btn = e.target.closest('.preset-btn');
+                if (btn) set5GSatFromGB(parseFloat(btn.getAttribute('data-gb')) || 0, true);
+            });
+
+            /* ======================================================================
+               5. MÓDULO PESTAÑA 2: PLANES 4G SATPOWER
+               ====================================================================== */
+            let mode4G = 'bin';
+            let mb4G = 46080; // 45 GB por defecto
+            let bytes4G = 46080 * STANDARDS.bin.bytesPerMB;
+            let gb4G = 45;
+
+            const inputBytes4G = document.getElementById('input-bytes-4g');
+            const inputMB4G = document.getElementById('input-mb-4g');
+            const inputGB4G = document.getElementById('input-gb-4g');
+            const slider4G = document.getElementById('gb-slider-4g');
+            const factorBadge4G = document.getElementById('factor-badge-4g');
+            const exactEq4G = document.getElementById('exact-equivalence-4g');
+            const sliderLabel4G = document.getElementById('slider-label-gb-4g');
+            const presetsContainer4G = document.getElementById('presets-container-4g');
+
+            function resolveTier4GUltra(mbValue) {
+                const tiers = PLANS_4G.ultra.tiers;
+                for (let i = 0; i < tiers.length; i++) {
+                    if (mbValue <= tiers[i].maxMB) return tiers[i];
+                }
+                return tiers[tiers.length - 1];
+            }
+
+            function resolveTier4GIlim(gbValue) {
+                const tiers = PLANS_4G.ilim.tiers;
+                for (let i = 0; i < tiers.length; i++) {
+                    if (gbValue <= tiers[i].maxGB) return tiers[i];
+                }
+                return tiers[tiers.length - 1];
+            }
+
+            function renderPresets4G() {
+                const std = STANDARDS[mode4G];
+                presetsContainer4G.innerHTML = '';
+                std.presets4G.forEach((item) => {
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = 'preset-btn';
+                    btn.setAttribute('data-mb', String(item.mb));
+                    btn.innerHTML = `${item.label} <span>(${item.sub})</span>`;
+                    presetsContainer4G.appendChild(btn);
+                });
+            }
+
+            function renderCards4G() {
+                const std = STANDARDS[mode4G];
+                const mbFmt = formatNumber(mb4G, 2);
+                const gbFmt = gb4G.toFixed(2);
+
+                // Tarjeta 1: 4G Ultra Navegación ($25,99 + imp)
+                const tierUltra = resolveTier4GUltra(mb4G);
+                document.getElementById('badge-4g-ultra').className = `status-badge ${tierUltra.tierClass}`;
+                document.getElementById('badge-text-4g-ultra').textContent = tierUltra.badgeLabel;
+                document.getElementById('eval-text-4g-ultra').textContent = `${mbFmt} MB · ${gbFmt} GB`;
+                document.getElementById('speed-val-4g-ultra').textContent = tierUltra.speed;
+                document.getElementById('range-text-4g-ultra').textContent = `Rango: ${tierUltra.rangeText}`;
+
+                const fillUltra = document.getElementById('prog-fill-4g-ultra');
+                fillUltra.className = `progress-fill ${tierUltra.fillClass}`;
+
+                if (tierUltra.maxMB === Infinity) {
+                    document.getElementById('prog-label-4g-ultra').textContent = 'Tramo final ilimitado';
+                    document.getElementById('prog-pct-4g-ultra').textContent = '100%';
+                    fillUltra.style.width = '100%';
+                    const remUltra = document.getElementById('rem-text-4g-ultra');
+                    remUltra.textContent = 'Sin corte de datos';
+                    remUltra.style.color = 'var(--text-muted)';
+                } else {
+                    const spanMB = tierUltra.maxMB - tierUltra.minMB;
+                    const consMB = Math.max(0, mb4G - tierUltra.minMB);
+                    const pct = Math.min(100, Math.max(0, Math.round((consMB / spanMB) * 100)));
+                    const remMB = Math.max(0, tierUltra.maxMB - mb4G);
+                    const remGB = remMB / std.mbPerGB;
+                    document.getElementById('prog-label-4g-ultra').textContent = `Avance hacia ${formatNumber(tierUltra.maxMB, 0)} MB`;
+                    document.getElementById('prog-pct-4g-ultra').textContent = `${pct}%`;
+                    fillUltra.style.width = `${pct}%`;
+                    const remUltra = document.getElementById('rem-text-4g-ultra');
+                    remUltra.textContent = `Faltan ${formatNumber(remMB, 0)} MB (${remGB.toFixed(2)} GB)`;
+                    remUltra.style.color = 'var(--cnt-cyan-dark)';
+                }
+
+                // Tarjeta 2: 4G Ilimitado ($38 + imp)
+                const tierIlim = resolveTier4GIlim(gb4G);
+                document.getElementById('badge-4g-ilim').className = `status-badge ${tierIlim.tierClass}`;
+                document.getElementById('badge-text-4g-ilim').textContent = tierIlim.badgeLabel;
+                document.getElementById('eval-text-4g-ilim').textContent = `${gbFmt} GB · ${mbFmt} MB`;
+                document.getElementById('speed-val-4g-ilim').textContent = tierIlim.speed;
+                document.getElementById('range-text-4g-ilim').textContent = `Rango: ${tierIlim.rangeText}`;
+
+                const fillIlim = document.getElementById('prog-fill-4g-ilim');
+                fillIlim.className = `progress-fill ${tierIlim.fillClass}`;
+
+                if (tierIlim.maxGB === Infinity) {
+                    document.getElementById('prog-label-4g-ilim').textContent = 'Tramo final ilimitado';
+                    document.getElementById('prog-pct-4g-ilim').textContent = '100%';
+                    fillIlim.style.width = '100%';
+                    const remIlim = document.getElementById('rem-text-4g-ilim');
+                    remIlim.textContent = 'Sin corte de datos';
+                    remIlim.style.color = 'var(--text-muted)';
+                } else {
+                    const spanGB = tierIlim.maxGB - tierIlim.minGB;
+                    const consGB = Math.max(0, gb4G - tierIlim.minGB);
+                    const pct = Math.min(100, Math.max(0, Math.round((consGB / spanGB) * 100)));
+                    const remGB = Math.max(0, tierIlim.maxGB - gb4G);
+                    const remMB = remGB * std.mbPerGB;
+                    document.getElementById('prog-label-4g-ilim').textContent = `Avance hacia ${tierIlim.maxGB} GB`;
+                    document.getElementById('prog-pct-4g-ilim').textContent = `${pct}%`;
+                    fillIlim.style.width = `${pct}%`;
+                    const remIlim = document.getElementById('rem-text-4g-ilim');
+                    remIlim.textContent = `Faltan ${remGB.toFixed(2)} GB (${formatNumber(remMB, 0)} MB)`;
+                    remIlim.style.color = 'var(--cnt-cyan-dark)';
+                }
+            }
+
+            function renderTables4G() {
+                const tbodyUltra = document.getElementById('tbody-4g-ultra');
+                const activeUltra = resolveTier4GUltra(mb4G);
+                tbodyUltra.innerHTML = '';
+
+                PLANS_4G.ultra.tiers.forEach((tier) => {
+                    const isActive = tier.index === activeUltra.index;
+                    const tr = document.createElement('tr');
+                    if (isActive) tr.className = 'row-active';
+                    tr.title = `Clic para simular ${formatNumber(tier.sampleMB, 0)} MB`;
+
+                    const tdSpeed = document.createElement('td');
+                    tdSpeed.textContent = tier.speed;
+
+                    const tdRange = document.createElement('td');
+                    tdRange.innerHTML = `${tier.rangeText} <small style="color: var(--text-muted); font-weight: 600;">${tier.rangeSub}</small>`;
+
+                    if (isActive) {
+                        const marker = document.createElement('span');
+                        marker.className = 'active-marker';
+                        marker.textContent = 'VIGENTE';
+                        tdRange.appendChild(marker);
+                    }
+
+                    tr.appendChild(tdSpeed);
+                    tr.appendChild(tdRange);
+                    tr.addEventListener('click', () => set4GFromMB(tier.sampleMB, true));
+                    tbodyUltra.appendChild(tr);
+                });
+
+                const tbodyIlim = document.getElementById('tbody-4g-ilim');
+                const activeIlim = resolveTier4GIlim(gb4G);
+                tbodyIlim.innerHTML = '';
+
+                PLANS_4G.ilim.tiers.forEach((tier) => {
+                    const isActive = tier.index === activeIlim.index;
+                    const tr = document.createElement('tr');
+                    if (isActive) tr.className = 'row-active';
+                    tr.title = `Clic para simular ${tier.sampleGB} GB`;
+
+                    const tdSpeed = document.createElement('td');
+                    tdSpeed.textContent = tier.speed;
+
+                    const tdRange = document.createElement('td');
+                    tdRange.innerHTML = `${tier.rangeText} <small style="color: var(--text-muted); font-weight: 600;">${tier.rangeSub}</small>`;
+
+                    if (isActive) {
+                        const marker = document.createElement('span');
+                        marker.className = 'active-marker';
+                        marker.textContent = 'VIGENTE';
+                        tdRange.appendChild(marker);
+                    }
+
+                    tr.appendChild(tdSpeed);
+                    tr.appendChild(tdRange);
+                    tr.addEventListener('click', () => set4GFromGB(tier.sampleGB, true));
+                    tbodyIlim.appendChild(tr);
+                });
+            }
+
+            function refresh4G() {
+                const bytesFmt = formatNumber(Math.round(bytes4G), 0);
+                const mbFmt = formatNumber(mb4G, 2);
+                const gbFmt = gb4G.toFixed(2);
+
+                exactEq4G.textContent = `${bytesFmt} B = ${mbFmt} MB = ${gbFmt} GB`;
+                sliderLabel4G.textContent = `${gbFmt} GB (${formatNumber(mb4G, 0)} MB)`;
+
+                renderCards4G();
+                renderTables4G();
+                updateSliderGradient(slider4G, gb4G);
+            }
+
+            function set4GFromBytes(val, updateBytesField) {
+                const std = STANDARDS[mode4G];
+                bytes4G = Math.max(0, val);
+                mb4G = bytes4G / std.bytesPerMB;
+                gb4G = bytes4G / std.bytesPerGB;
+
+                if (updateBytesField) inputBytes4G.value = bytes4G === 0 ? '0' : String(Math.round(bytes4G));
+                inputMB4G.value = mb4G === 0 ? '0' : mb4G.toFixed(2);
+                inputGB4G.value = gb4G === 0 ? '0' : gb4G.toFixed(2);
+                slider4G.value = Math.min(150, gb4G);
+                refresh4G();
+            }
+
+            function set4GFromMB(val, updateMBField) {
+                const std = STANDARDS[mode4G];
+                mb4G = Math.max(0, val);
+                bytes4G = mb4G * std.bytesPerMB;
+                gb4G = mb4G / std.mbPerGB;
+
+                inputBytes4G.value = bytes4G === 0 ? '0' : String(Math.round(bytes4G));
+                if (updateMBField) inputMB4G.value = mb4G === 0 ? '0' : mb4G.toFixed(2);
+                inputGB4G.value = gb4G === 0 ? '0' : gb4G.toFixed(2);
+                slider4G.value = Math.min(150, gb4G);
+                refresh4G();
+            }
+
+            function set4GFromGB(val, updateGBField) {
+                const std = STANDARDS[mode4G];
+                gb4G = Math.max(0, val);
+                mb4G = gb4G * std.mbPerGB;
+                bytes4G = gb4G * std.bytesPerGB;
+
+                inputBytes4G.value = bytes4G === 0 ? '0' : String(Math.round(bytes4G));
+                inputMB4G.value = mb4G === 0 ? '0' : mb4G.toFixed(2);
+                if (updateGBField) inputGB4G.value = gb4G === 0 ? '0' : gb4G.toFixed(2);
+                slider4G.value = Math.min(150, gb4G);
+                refresh4G();
+            }
+
+            inputBytes4G.addEventListener('input', function () { set4GFromBytes(parseFlexibleNumber(this.value, true), false); });
+            inputMB4G.addEventListener('input', function () { set4GFromMB(parseFlexibleNumber(this.value, false), false); });
+            inputGB4G.addEventListener('input', function () { set4GFromGB(parseFlexibleNumber(this.value, false), false); });
+            slider4G.addEventListener('input', function () { set4GFromGB(parseFloat(this.value) || 0, true); });
+
+            document.getElementById('btn-std-bin-4g').addEventListener('click', function () {
+                mode4G = 'bin';
+                this.classList.add('active');
+                document.getElementById('btn-std-dec-4g').classList.remove('active');
+                factorBadge4G.textContent = STANDARDS.bin.badge4G;
+                renderPresets4G();
+                set4GFromMB(mb4G, false);
+            });
+
+            document.getElementById('btn-std-dec-4g').addEventListener('click', function () {
+                mode4G = 'dec';
+                this.classList.add('active');
+                document.getElementById('btn-std-bin-4g').classList.remove('active');
+                factorBadge4G.textContent = STANDARDS.dec.badge4G;
+                renderPresets4G();
+                set4GFromMB(mb4G, false);
+            });
+
+            document.getElementById('btn-clear-4g').addEventListener('click', () => {
+                set4GFromMB(0, true);
+                inputBytes4G.focus();
+            });
+
+            presetsContainer4G.addEventListener('click', (e) => {
+                const btn = e.target.closest('.preset-btn');
+                if (btn) set4GFromMB(parseFloat(btn.getAttribute('data-mb')) || 0, true);
+            });
+
+            /* ======================================================================
+               6. PEGADO SEGURO Y COPIADO DE SPEECH CRM CON FALLBACK
+               ====================================================================== */
+            async function handleSmartPaste(targetInput, labelEl, callbackFn) {
+                targetInput.focus();
+                if (navigator.clipboard && navigator.clipboard.readText) {
+                    try {
+                        const clipText = await navigator.clipboard.readText();
+                        if (clipText) {
+                            const parsed = parseFlexibleNumber(clipText, true);
+                            callbackFn(parsed, true);
+                            labelEl.textContent = '¡Pegado!';
+                            setTimeout(() => { labelEl.textContent = 'Pegar Bytes'; }, 1500);
+                        }
+                    } catch (err) {
+                        targetInput.select();
+                        labelEl.textContent = 'Usa Ctrl+V';
+                        setTimeout(() => { labelEl.textContent = 'Pegar Bytes'; }, 1800);
+                    }
+                } else {
+                    targetInput.select();
+                    labelEl.textContent = 'Usa Ctrl+V';
+                    setTimeout(() => { labelEl.textContent = 'Pegar Bytes'; }, 1800);
+                }
+            }
+
+            document.getElementById('btn-paste-5g').addEventListener('click', () => {
+                handleSmartPaste(inputBytes5G, document.getElementById('btn-paste-label-5g'), set5GFromBytes);
+            });
+
+            document.getElementById('btn-paste-5g-sat').addEventListener('click', () => {
+                handleSmartPaste(inputBytes5GSat, document.getElementById('btn-paste-label-5g-sat'), set5GSatFromBytes);
+            });
+
+            document.getElementById('btn-paste-4g').addEventListener('click', () => {
+                handleSmartPaste(inputBytes4G, document.getElementById('btn-paste-label-4g'), set4GFromBytes);
+            });
+
+            function buildCRMResponse5G(planKey) {
+                const plan = PLANS_5G[planKey];
+                const tier = resolveTier5G(planKey, gb5G);
+                const bytesFmt = formatNumber(Math.round(bytes5G), 0);
+                const mbFmt = formatNumber(mb5G, 2);
+                const gbFmt = gb5G.toFixed(2);
+                const detailNext = tier.max !== Infinity
+                    ? `Aún dispone de ${Math.max(0, tier.max - gb5G).toFixed(2)} GB dentro de este tramo antes del siguiente control de velocidad.`
+                    : `Se encuentra navegando de forma ilimitada continua sin corte de datos hasta su próximo ciclo.`;
+
+                return `Estimado/a cliente, su ${plan.name} de ${plan.priceLabel} incluye gigas ilimitadas para toda navegación. Con su consumo registrado de ${bytesFmt} Bytes (${mbFmt} MB / ${gbFmt} GB), usted se ubica en el tramo "${tier.rangeText}" (${tier.badgeLabel}), navegando a una velocidad vigente de ${tier.speed}. ${detailNext} Recuerde que la velocidad de transmisión y/o recepción de datos está sujeta a zona geográfica y cobertura.`;
+            }
+
+            function buildCRMResponse5GSat(planKey) {
+                const plan = PLANS_5G_SAT[planKey];
+                const tier = resolveTier5GSat(planKey, gb5GSat);
+                const bytesFmt = formatNumber(Math.round(bytes5GSat), 0);
+                const mbFmt = formatNumber(mb5GSat, 2);
+                const gbFmt = gb5GSat.toFixed(2);
+                const detailNext = tier.max !== Infinity
+                    ? `Aún dispone de ${Math.max(0, tier.max - gb5GSat).toFixed(2)} GB dentro de este tramo antes del siguiente control de velocidad.`
+                    : `Se encuentra navegando de forma ilimitada continua sin corte de datos hasta su próximo ciclo.`;
+
+                return `Estimado/a cliente, su ${plan.name} de ${plan.priceLabel} incluye gigas ilimitadas para toda navegación. Con su consumo registrado de ${bytesFmt} Bytes (${mbFmt} MB / ${gbFmt} GB), usted se ubica en el tramo "${tier.rangeText}" (${tier.badgeLabel}), navegando a una velocidad vigente de ${tier.speed}. ${detailNext} Recuerde que la velocidad de transmisión y/o recepción de datos está sujeta a zona geográfica y cobertura.`;
+            }
+
+            function buildCRMResponse4G(planKey) {
+                const std = STANDARDS[mode4G];
+                const bytesFmt = formatNumber(Math.round(bytes4G), 0);
+                const mbFmt = formatNumber(mb4G, 2);
+                const gbFmt = gb4G.toFixed(2);
+
+                if (planKey === 'ultra') {
+                    const plan = PLANS_4G.ultra;
+                    const tier = resolveTier4GUltra(mb4G);
+                    const detailNext = tier.maxMB !== Infinity
+                        ? `Aún dispone de ${formatNumber(Math.max(0, tier.maxMB - mb4G), 0)} MB (${(Math.max(0, tier.maxMB - mb4G) / std.mbPerGB).toFixed(2)} GB) dentro de este tramo antes del siguiente control de velocidad.`
+                        : `Se encuentra navegando de forma ilimitada continua sin corte de datos hasta su próximo ciclo.`;
+                    return `Estimado/a cliente, su ${plan.name} (${plan.priceLabel}) incluye gigas ilimitadas para toda navegación. Con su consumo registrado de ${bytesFmt} Bytes (${mbFmt} MB / ${gbFmt} GB), usted se ubica en el tramo "${tier.rangeText}" (${tier.badgeLabel}), navegando a una velocidad vigente de ${tier.speed}. ${detailNext} Recuerde que la velocidad de transmisión y/o recepción de datos está sujeta a zona geográfica y cobertura.`;
+                } else {
+                    const plan = PLANS_4G.ilim;
+                    const tier = resolveTier4GIlim(gb4G);
+                    const detailNext = tier.maxGB !== Infinity
+                        ? `Aún dispone de ${Math.max(0, tier.maxGB - gb4G).toFixed(2)} GB (${formatNumber(Math.max(0, tier.maxGB - gb4G) * std.mbPerGB, 0)} MB) dentro de este tramo antes del siguiente control de velocidad.`
+                        : `Se encuentra navegando de forma ilimitada continua sin corte de datos hasta su próximo ciclo.`;
+                    return `Estimado/a cliente, su ${plan.name} (${plan.priceLabel}) incluye gigas ilimitadas para toda navegación. Con su consumo registrado de ${bytesFmt} Bytes (${mbFmt} MB / ${gbFmt} GB), usted se ubica en el tramo "${tier.rangeText}" (${tier.badgeLabel}), navegando a una velocidad vigente de ${tier.speed}. ${detailNext} Recuerde que la velocidad de transmisión y/o recepción de datos está sujeta a zona geográfica y cobertura.`;
+                }
+            }
+
+            function copyToClipboardSafe(text, buttonEl) {
+                const originalHTML = buttonEl.innerHTML;
+                const onSuccess = () => {
+                    buttonEl.classList.add('copied');
+                    buttonEl.innerHTML = `
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="20 6 9 17 4 12"></polyline>
+                        </svg>
+                        <span>¡Copiado!</span>
+                    `;
+                    setTimeout(() => {
+                        buttonEl.classList.remove('copied');
+                        buttonEl.innerHTML = originalHTML;
+                    }, 1800);
+                };
+
+                const fallbackCopy = () => {
+                    const helper = document.getElementById('clipboard-fallback');
+                    helper.value = text;
+                    helper.select();
+                    helper.setSelectionRange(0, 99999);
+                    try {
+                        document.execCommand('copy');
+                        onSuccess();
+                    } catch (err) {
+                        console.error('No se pudo copiar al portapapeles:', err);
+                    }
+                };
+
+                if (navigator.clipboard && window.isSecureContext) {
+                    navigator.clipboard.writeText(text).then(onSuccess).catch(fallbackCopy);
+                } else {
+                    fallbackCopy();
+                }
+            }
+
+            document.getElementById('copy-btn-24').addEventListener('click', function () {
+                copyToClipboardSafe(buildCRMResponse5G('24.99'), this);
+            });
+
+            document.getElementById('copy-btn-38').addEventListener('click', function () {
+                copyToClipboardSafe(buildCRMResponse5G('38.99'), this);
+            });
+
+            document.getElementById('copy-btn-26-sat').addEventListener('click', function () {
+                copyToClipboardSafe(buildCRMResponse5GSat('26.99'), this);
+            });
+
+            document.getElementById('copy-btn-38-sat').addEventListener('click', function () {
+                copyToClipboardSafe(buildCRMResponse5GSat('38.99'), this);
+            });
+
+            document.getElementById('copy-btn-4g-ultra').addEventListener('click', function () {
+                copyToClipboardSafe(buildCRMResponse4G('ultra'), this);
+            });
+
+            document.getElementById('copy-btn-4g-ilim').addEventListener('click', function () {
+                copyToClipboardSafe(buildCRMResponse4G('ilim'), this);
+            });
+
+            document.getElementById('copy-policies-btn').addEventListener('click', function () {
+                const policiesText = 'Políticas y condiciones Planes Móviles 5G Servidor Público, 4G Satpower y 5G Satpower (CNT):\n• La velocidad de transmisión y/o recepción de datos está sujeta a zona geográfica y cobertura.\n• El plan restringe uso indebido del servicio que ocasione congestión en la red y afecte el desempeño del servicio. El usuario deberá probar si el uso de datos corresponde a un uso normal más no comercial.\n• Verifica siempre el consumo acumulado en Bytes, MB y GB directamente en Omnicanal CRM antes de confirmar el tramo de velocidad vigente al cliente.';
+                copyToClipboardSafe(policiesText, this);
+            });
+
+            /* ======================================================================
+               7. INICIALIZACIÓN DE TODAS LAS PESTAÑAS
+               ====================================================================== */
+            renderPresets5G();
+            set5GFromBytes(bytes5G, true);
+
+            renderPresets5GSat();
+            set5GSatFromBytes(bytes5GSat, true);
+
+            renderPresets4G();
+            set4GFromMB(mb4G, true);
+        })();
+    </script>
+</body>
+</html>
